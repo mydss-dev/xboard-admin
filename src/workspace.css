@@ -1478,6 +1478,35 @@
   background: var(--card, #fff);
   font: inherit;
 }
+.heading-actions {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.page-heading > div:first-child {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.breadcrumb {
+  min-width: 0;
+}
+.breadcrumb strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-actions {
+  flex-shrink: 0;
+}
+@media (max-width: 767px) {
+  .heading-actions .button {
+    max-width: 100%;
+    white-space: normal;
+    height: auto;
+    min-height: 35px;
+    line-height: 1.4;
+  }
+}
 [data-theme="dark"] .language-select {
   background: #1b2230;
 }
