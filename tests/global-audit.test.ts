@@ -7,6 +7,7 @@ import { findResource } from "../src/modules/registry.ts";
 import { creationDownload } from "../src/core/creation-download.ts";
 import { createDemoTransport } from "../src/core/demo-transport.ts";
 import { record } from "../src/core/types.ts";
+import { checkedDownload } from "../src/core/download.ts";
 
 test("gateway and plugin schemas honor explicit password fields regardless of their name", () => {
   const [field] = dynamicFields({
@@ -46,6 +47,9 @@ test("gift code edit rejects usage counts beyond the backend limit before a muta
 });
 
 test("coupon and gift creation downloads contain exactly the newly generated batch and persist once", async () => {
+  await assert.rejects(() =>
+    checkedDownload(new Blob([], { type: "text/csv" })),
+  );
   assert.equal(
     creationDownload("coupons", { generate_count: null }),
     undefined,

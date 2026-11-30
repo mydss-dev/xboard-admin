@@ -4,6 +4,7 @@ export async function checkedDownload(blob: Blob): Promise<Blob> {
     .replace(/^\uFEFF/, "")
     .trimStart();
   if (
+    !head ||
     blob.type.includes("json") ||
     /^(?:\{|\[)/.test(head) ||
     /^(?:<!doctype\s+html|<html|<body)/i.test(head)
