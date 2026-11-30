@@ -17,6 +17,7 @@ export function SystemSettings({ notify }: { notify: (s: string) => void }) {
     settingsGroups.find((g) => g.id === params.get("section")) ??
     settingsGroups[0];
   const [webhook, setWebhook] = useState(false);
+  const [editorRevision, setEditorRevision] = useState(0);
   const [webhookResult, setWebhookResult] = useState<RecordData | null>(null);
   const [confirm, setConfirm] = useState<RecordData | null>(null),
     [error, setError] = useState(""),
@@ -75,6 +76,7 @@ export function SystemSettings({ notify }: { notify: (s: string) => void }) {
       if (result.isError)
         notify(translate("保存请求已成功，读取确认失败，请刷新核对。"));
       else {
+        setEditorRevision((v) => v + 1);
         const mismatches = Object.entries(saved).filter(([key, value]) =>
           group.fields.find((f) => f.key === key)?.kind === "boolean"
             ? Boolean(
@@ -131,11 +133,14 @@ export function SystemSettings({ notify }: { notify: (s: string) => void }) {
             <ErrorState error={query.error} retry={() => query.refetch()} />
           ) : (
             <FormEditor
-              key={group.id + "-" + query.dataUpdatedAt}
+              key={group.id + "-" + editorRevision}
               fields={group.fields}
               initial={query.data ?? {}}
               onSave={save}
-              onCancel={() => query.refetch()}
+              onCancel={async () => {
+                const result = await query.refetch();
+                if (!result.isError) setEditorRevision((v) => v + 1);
+              }}
               label={translate("核对并保存")}
             />
           )}
@@ -225,7 +230,9 @@ export function SystemSettings({ notify }: { notify: (s: string) => void }) {
               {Object.keys(confirm).map((key) => (
                 <li key={key}>
                   <ShieldCheck size={14} />
-                  {group.fields.find((f) => f.key === key)?.label ?? key}
+                  {translate(
+                    group.fields.find((f) => f.key === key)?.label ?? key,
+                  )}
                 </li>
               ))}
             </ul>

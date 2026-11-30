@@ -171,10 +171,13 @@ const nodeFields: Field[] = [
   f("custom_routes", "自定义路由", "json", { group: "协议与高级配置" }),
   f("excludes", "排除列表", "array", { group: "协议与高级配置" }),
   f("ips", "IP 列表", "array", { group: "协议与高级配置" }),
-  b("rate_time_enable", "启用分时倍率"),
-  f("rate_time_ranges", "分时倍率规则", "json"),
-  f("spectific_key", "指定密钥", "password"),
-  f("code", "节点代码"),
+  f("rate_time_enable", "启用分时倍率", "boolean", {
+    initial: false,
+    group: "访问与流量",
+  }),
+  f("rate_time_ranges", "分时倍率规则", "json", { group: "访问与流量" }),
+  f("spectific_key", "指定密钥", "password", { group: "协议与高级配置" }),
+  f("code", "节点代码", "text", { group: "协议与高级配置" }),
 ];
 export const resources: Resource[] = [
   {
@@ -723,7 +726,7 @@ export const resources: Resource[] = [
     ],
     drop: "/gift-card/delete-code",
     fields: [
-      n("max_usage", "最大使用次数", { min: 1 }),
+      n("max_usage", "最大使用次数", { min: 1, max: 1000 }),
       f("expires_at", "有效期", "date"),
     ],
     save: "/gift-card/update-code",

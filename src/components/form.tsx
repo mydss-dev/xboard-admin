@@ -1,5 +1,5 @@
 import { t as translate } from "../core/i18n.ts";
-import { fieldValue, formPayload } from "../core/form-values";
+import { booleanValue, fieldValue, formPayload } from "../core/form-values";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import DOMPurify from "dompurify";
@@ -226,7 +226,7 @@ function FieldInput({
         <input
           id={id}
           type="checkbox"
-          checked={Boolean(value)}
+          checked={booleanValue(value)}
           onChange={(e) => onChange(e.target.checked)}
         />
       </label>

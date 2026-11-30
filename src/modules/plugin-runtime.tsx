@@ -1,6 +1,7 @@
 import { t as translate } from "../core/i18n.ts";
 import { useQuery } from "@tanstack/react-query";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Package } from "lucide-react";
+import { Link, NavLink, useParams, useSearchParams } from "react-router-dom";
 import { useMemo } from "react";
 import { useRuntime } from "../core/runtime";
 import { pluginMenuPath, pluginResource } from "../core/plugin-resource";
@@ -34,7 +35,9 @@ export function pluginMenus(
 export function PluginNavigation() {
   const query = usePlugins();
   const plugins = Array.isArray(query.data?.data)
-    ? query.data.data.map(record).filter(enabled)
+    ? query.data.data
+        .map(record)
+        .filter((p) => enabled(p) && pluginMenus(p).length > 0)
     : [];
   return (
     <>
@@ -43,12 +46,17 @@ export function PluginNavigation() {
           <div className="nav-label">{String(plugin.name ?? plugin.code)}</div>
           <nav>
             {pluginMenus(plugin).map((menu) => (
-              <Link
+              <NavLink
                 key={menu.path}
                 to={`/plugins/${encodeURIComponent(String(plugin.code))}/${menu.path}`}
+                title={String(menu.title ?? menu.path)}
+                aria-label={String(menu.title ?? menu.path)}
               >
-                {String(menu.title ?? menu.path)}
-              </Link>
+                <Package size={17} />
+                <span className="nav-item-label">
+                  {String(menu.title ?? menu.path)}
+                </span>
+              </NavLink>
             ))}
           </nav>
         </div>

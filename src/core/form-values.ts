@@ -1,5 +1,8 @@
 import { t as translate } from "./i18n.ts";
 import { get, set, type Field, type RecordData } from "./types.ts";
+export function booleanValue(value: unknown): boolean {
+  return value === true || value === 1 || value === "1" || value === "true";
+}
 export function fieldValue(field: Field, row: RecordData): unknown {
   const existing = get(row, field.key);
   let value = existing === undefined ? (field.initial ?? "") : (existing ?? "");
@@ -15,8 +18,7 @@ export function fieldValue(field: Field, row: RecordData): unknown {
   if (field.kind === "json")
     return value === "" ? "" : JSON.stringify(value, null, 2);
   if (field.kind === "array") return Array.isArray(value) ? value : [];
-  if (field.kind === "boolean")
-    return value === true || value === 1 || value === "1" || value === "true";
+  if (field.kind === "boolean") return booleanValue(value);
   if (field.scale && value !== "") return Number(value) / field.scale;
   return value;
 }

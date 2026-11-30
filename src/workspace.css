@@ -1522,3 +1522,55 @@
     display: none;
   }
 }
+
+.full-application .nav-label {
+  letter-spacing: 0;
+  font-weight: 600;
+  font-size: 11px;
+}
+.navigation-toggle {
+  flex-shrink: 0;
+}
+.sidebar-close {
+  position: absolute;
+  top: 20px;
+  right: 12px;
+}
+@media (min-width: 768px) {
+  .sidebar-collapsed .sidebar {
+    width: 72px;
+    padding: 0 10px;
+  }
+  .sidebar-collapsed .main-shell {
+    margin-left: 72px;
+  }
+  .sidebar-collapsed .brand {
+    justify-content: center;
+  }
+  .sidebar-collapsed .brand-inner > span:last-child,
+  .sidebar-collapsed .workspace,
+  .sidebar-collapsed .nav-label,
+  .sidebar-collapsed .nav-item-label,
+  .sidebar-collapsed .preview-note,
+  .sidebar-collapsed .admin-profile > span:nth-child(2),
+  .sidebar-collapsed .admin-profile > svg {
+    display: none;
+  }
+  .sidebar-collapsed .nav-section {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sidebar-collapsed .sidebar nav a {
+    justify-content: center;
+    padding: 10px 0;
+  }
+  .sidebar-collapsed .navigation-scroll {
+    margin-right: 0;
+    padding-right: 0;
+  }
+  .sidebar-collapsed .admin-profile {
+    justify-content: center;
+    padding: 12px 0;
+  }
+}

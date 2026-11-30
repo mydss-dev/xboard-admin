@@ -1265,7 +1265,9 @@ function Cell({ row, column }: { row: RecordData; column: Column }) {
               : "gray"
         }
       >
-        {column.options?.[String(value)] ?? text(value)}
+        {column.options?.[String(value)] !== undefined
+          ? translate(column.options[String(value)])
+          : text(value)}
       </Badge>
     );
   return (

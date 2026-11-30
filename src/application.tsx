@@ -36,6 +36,8 @@ import {
   Menu,
   Moon,
   Package,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   Server,
   Settings2,
@@ -43,6 +45,7 @@ import {
   Sun,
   Users,
   Wallet,
+  X,
 } from "lucide-react";
 import { defaults, useRuntime } from "./core/runtime";
 import { resources } from "./modules/registry";
@@ -302,6 +305,20 @@ function ConnectionDialog({ close }: { close: () => void }) {
 function Workspace() {
   const language = useLanguage();
   const runtime = useRuntime();
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem("litchi-admin-sidebar-collapsed") === "true";
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem("litchi-admin-sidebar-collapsed", String(collapsed));
+    } catch {
+      /* Keep the current layout. */
+    }
+  }, [collapsed]);
   const [theme, setTheme] = useState(
       () => localStorage.getItem("litchi-admin-theme") || "light",
     ),
@@ -384,7 +401,9 @@ function Workspace() {
   }, [menu, mobile]);
   const groups = Array.from(new Set(allNav.map((n) => n.section)));
   return (
-    <div className="app full-application">
+    <div
+      className={`app full-application ${collapsed && !mobile ? "sidebar-collapsed" : ""}`}
+    >
       <a
         href="#main-content"
         className="skip-link"
@@ -404,6 +423,7 @@ function Workspace() {
       )}
       <aside
         ref={side}
+        id="main-navigation"
         className={`sidebar ${menu ? "is-open" : ""}`}
         inert={mobile && !menu}
         role={mobile && menu ? "dialog" : undefined}
@@ -413,6 +433,15 @@ function Workspace() {
         <Link to="/" className="brand">
           <Brand />
         </Link>
+        {mobile && (
+          <button
+            className="icon-button sidebar-close"
+            aria-label={translate("关闭导航")}
+            onClick={() => setMenu(false)}
+          >
+            <X size={20} />
+          </button>
+        )}
         <div className="workspace">
           <div className="workspace-icon">
             <Globe2 size={18} />
@@ -424,7 +453,6 @@ function Workspace() {
           <ShieldCheck size={15} />
         </div>
         <div className="navigation-scroll">
-          <PluginNavigation />
           {groups.map((group) => (
             <div className="nav-section" key={translate(group)}>
               <div className="nav-label">{translate(group)}</div>
@@ -436,14 +464,19 @@ function Workspace() {
                       key={item.id}
                       to={"/" + item.id}
                       end={item.id === ""}
+                      title={translate(item.title)}
+                      aria-label={translate(item.title)}
                     >
                       <item.icon size={17} />
-                      <span>{translate(item.title)}</span>
+                      <span className="nav-item-label">
+                        {translate(item.title)}
+                      </span>
                     </NavLink>
                   ))}
               </nav>
             </div>
           ))}
+          <PluginNavigation />
         </div>
         <div className="sidebar-bottom">
           <div className="preview-note">
@@ -479,12 +512,32 @@ function Workspace() {
         <header className="topbar">
           <div className="breadcrumb">
             <button
-              className="icon-button mobile-menu"
-              aria-label={translate("打开导航")}
-              aria-expanded={menu}
-              onClick={() => setMenu(true)}
+              className="icon-button navigation-toggle"
+              aria-label={translate(
+                mobile
+                  ? menu
+                    ? "关闭导航"
+                    : "打开导航"
+                  : collapsed
+                    ? "展开侧栏"
+                    : "折叠侧栏",
+              )}
+              title={translate(
+                mobile ? "打开导航" : collapsed ? "展开侧栏" : "折叠侧栏",
+              )}
+              aria-expanded={mobile ? menu : !collapsed}
+              aria-controls="main-navigation"
+              onClick={() =>
+                mobile ? setMenu((v) => !v) : setCollapsed((v) => !v)
+              }
             >
-              <Menu size={20} />
+              {mobile ? (
+                <Menu size={20} />
+              ) : collapsed ? (
+                <PanelLeftOpen size={20} />
+              ) : (
+                <PanelLeftClose size={20} />
+              )}
             </button>
             <span className="desktop-only">{translate("工作空间")}</span>
             <span className="crumb-divider desktop-only">/</span>
@@ -601,7 +654,7 @@ function Workspace() {
               {runtime.session?.mode === "demo"
                 ? translate("演示模式 · 刷新后恢复初始数据")
                 : translate("已连接后台")}{" "}
-              · v1.1.0
+              · v1.1.1
             </span>
           </footer>
         </main>

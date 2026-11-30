@@ -1499,5 +1499,7 @@
   "两年付价格（元）": ["Two-year price (CNY)", "Цена за два года (CNY)"],
   "三年付价格（元）": ["Three-year price (CNY)", "Цена за три года (CNY)"],
   "一次性价格（元）": ["One-time price (CNY)", "Разовая цена (CNY)"],
-  "重置包价格（元）": ["Traffic reset price (CNY)", "Цена сброса трафика (CNY)"]
+  "重置包价格（元）": ["Traffic reset price (CNY)", "Цена сброса трафика (CNY)"],
+  "折叠侧栏": ["Collapse sidebar", "Свернуть боковую панель"],
+  "展开侧栏": ["Expand sidebar", "Развернуть боковую панель"]
 }

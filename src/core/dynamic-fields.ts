@@ -20,7 +20,8 @@ export function dynamicFields(schema: unknown): Field[] {
           ? "select"
           : ["textarea", "html"].includes(type)
             ? "textarea"
-            : /password|secret|token|private_key/i.test(key)
+            : type === "password" ||
+                /password|secret|token|private_key/i.test(key)
               ? "password"
               : "text";
     const rawOptions = item.options ?? item.select_options;
