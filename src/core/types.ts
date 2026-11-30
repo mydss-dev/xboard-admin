@@ -1,3 +1,5 @@
+import { getLanguage } from "./i18n.ts";
+import { t as translate } from "./i18n.ts";
 export type RecordData = Record<string, unknown>;
 export type Method = "GET" | "POST";
 export interface Field {
@@ -26,6 +28,7 @@ export interface Field {
   hint?: string;
   initial?: unknown;
   createOnly?: boolean;
+  editOnly?: boolean;
 }
 export interface Column {
   key: string;
@@ -52,7 +55,7 @@ export interface Resource {
   section: string;
   path: string;
   method?: Method;
-  pagination?: "standard" | "gift" | "logs";
+  pagination?: "standard" | "gift" | "logs" | "plugin";
   searchKey?: string;
   columns: Column[];
   fields?: Field[];
@@ -90,7 +93,7 @@ export function set(value: RecordData, path: string, next: unknown) {
   if (
     keys.some((key) => ["__proto__", "prototype", "constructor"].includes(key))
   )
-    throw new Error("字段路径无效");
+    throw new Error(translate("字段路径无效"));
   let cursor = value;
   keys.forEach((key, i) => {
     if (i === keys.length - 1) cursor[key] = next;
@@ -137,7 +140,7 @@ export function datetime(value: unknown, onlyDate = false) {
       ? new Date(Number(value) * 1000)
       : new Date(String(value));
   if (Number.isNaN(d.getTime())) return "—";
-  return new Intl.DateTimeFormat("zh-CN", {
+  return new Intl.DateTimeFormat(getLanguage(), {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
@@ -157,7 +160,7 @@ export function decodeList(
     data = envelope.data;
   }
   if (!Array.isArray(data))
-    throw new Error("列表响应格式不符合约定，请检查后端版本。");
+    throw new Error(translate("列表响应格式不符合约定，请检查后端版本。"));
   const rows = data.map(record);
   const pagination = record(envelope.pagination);
   const total = numeric(envelope.total ?? pagination.total) ?? rows.length;

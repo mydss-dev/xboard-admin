@@ -1,3 +1,4 @@
+import { t as translate } from "../core/i18n.ts";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useRuntime } from "../core/runtime";
@@ -38,30 +39,30 @@ export function ReportsPage({ gift = false }: { gift?: boolean }) {
     <>
       <PageHeading
         eyebrow="REPORTS"
-        title={gift ? "礼品卡统计" : "流量排行"}
+        title={gift ? translate("礼品卡统计") : translate("流量排行")}
         description={
           gift
-            ? "查看礼品卡发行、兑换和使用情况。"
-            : "按节点或用户查看指定时间范围内的用量排行。"
+            ? translate("查看礼品卡发行、兑换和使用情况。")
+            : translate("按节点或用户查看指定时间范围内的用量排行。")
         }
       >
         <select
-          aria-label="统计时间范围"
+          aria-label={translate("统计时间范围")}
           value={days}
           onChange={(e) => setDays(Number(e.target.value))}
         >
-          <option value={7}>最近 7 天</option>
-          <option value={30}>最近 30 天</option>
-          <option value={90}>最近 90 天</option>
+          <option value={7}>{translate("最近 7 天")}</option>
+          <option value={30}>{translate("最近 30 天")}</option>
+          <option value={90}>{translate("最近 90 天")}</option>
         </select>
         {!gift && (
           <select
-            aria-label="排行类型"
+            aria-label={translate("排行类型")}
             value={type}
             onChange={(e) => setType(e.target.value)}
           >
-            <option value="node">节点排行</option>
-            <option value="user">用户排行</option>
+            <option value="node">{translate("节点排行")}</option>
+            <option value="user">{translate("用户排行")}</option>
           </select>
         )}
       </PageHeading>
@@ -73,29 +74,29 @@ export function ReportsPage({ gift = false }: { gift?: boolean }) {
         <>
           <div className="stats-grid">
             <Stat
-              label="礼品卡模板"
+              label={translate("礼品卡模板")}
               value={text(stats.templates_count)}
-              detail="已配置模板总数"
+              detail={translate("已配置模板总数")}
               icon={Gift}
             />
             <Stat
-              label="已发行兑换码"
+              label={translate("已发行兑换码")}
               value={text(stats.codes_count)}
-              detail="累计发行数量"
+              detail={translate("累计发行数量")}
               icon={Ticket}
               tone="purple"
             />
             <Stat
-              label="已使用兑换码"
+              label={translate("已使用兑换码")}
               value={text(stats.used_codes_count)}
-              detail="累计已使用数量"
+              detail={translate("累计已使用数量")}
               icon={CheckCircle2}
               tone="green"
             />
             <Stat
-              label="兑换次数"
+              label={translate("兑换次数")}
               value={text(stats.usages_count)}
-              detail="累计使用记录"
+              detail={translate("累计使用记录")}
               icon={Users}
               tone="orange"
             />
@@ -103,7 +104,7 @@ export function ReportsPage({ gift = false }: { gift?: boolean }) {
           <div className="status-panels">
             <section className="card">
               <div className="section-heading">
-                <h2>每日兑换</h2>
+                <h2>{translate("每日兑换")}</h2>
               </div>
               <div className="status-content">
                 {daily.length ? (
@@ -111,18 +112,20 @@ export function ReportsPage({ gift = false }: { gift?: boolean }) {
                     {daily.map((row) => (
                       <div key={String(row.date)}>
                         <span>{text(row.date)}</span>
-                        <strong>{text(row.count)} 次</strong>
+                        <strong>
+                          {text(row.count)} {translate("次")}
+                        </strong>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <Empty title="当前时间范围暂无兑换" />
+                  <Empty title={translate("当前时间范围暂无兑换")} />
                 )}
               </div>
             </section>
             <section className="card">
               <div className="section-heading">
-                <h2>按模板统计</h2>
+                <h2>{translate("按模板统计")}</h2>
               </div>
               <div className="status-content">
                 {byType.length ? (
@@ -133,12 +136,14 @@ export function ReportsPage({ gift = false }: { gift?: boolean }) {
                           {text(row.template_name)}
                           <small>{text(row.type_name)}</small>
                         </span>
-                        <strong>{text(row.count)} 次</strong>
+                        <strong>
+                          {text(row.count)} {translate("次")}
+                        </strong>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <Empty title="暂无模板使用记录" />
+                  <Empty title={translate("暂无模板使用记录")} />
                 )}
               </div>
             </section>
@@ -147,7 +152,10 @@ export function ReportsPage({ gift = false }: { gift?: boolean }) {
       ) : (
         <section className="card">
           <div className="section-heading">
-            <h2>{type === "node" ? "节点" : "用户"}用量排行</h2>
+            <h2>
+              {type === "node" ? translate("节点") : translate("用户")}
+              {translate("用量排行")}
+            </h2>
             <span className="muted">Top 10</span>
           </div>
           <div className="status-content">
@@ -171,7 +179,7 @@ export function ReportsPage({ gift = false }: { gift?: boolean }) {
                 ))}
               </div>
             ) : (
-              <Empty title="当前时间范围暂无上报用量" />
+              <Empty title={translate("当前时间范围暂无上报用量")} />
             )}
           </div>
         </section>

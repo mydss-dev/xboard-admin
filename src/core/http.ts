@@ -1,3 +1,6 @@
+import { getLanguage } from "./i18n.ts";
+import { checkedDownload } from "./download.ts";
+import { t as translate } from "./i18n.ts";
 import { record, type Method, type RecordData } from "./types.ts";
 export class ApiError extends Error {
   status: number;
@@ -25,14 +28,14 @@ export function createHttp(connection: Connection) {
     base.search ||
     base.hash
   )
-    throw new Error("接口地址无效");
+    throw new Error(translate("接口地址无效"));
   if (
     connection.securePath &&
     !/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/.test(
       connection.securePath.replace(/^\/+|\/+$/g, ""),
     )
   )
-    throw new Error("管理路径无效");
+    throw new Error(translate("管理路径无效"));
   const secure = connection.securePath.replace(/^\/+|\/+$/g, "");
   return async function request(
     method: Method,
@@ -41,18 +44,19 @@ export function createHttp(connection: Connection) {
     options: { public?: boolean; blob?: boolean; signal?: AbortSignal } = {},
   ) {
     if (!path.startsWith("/") || path.startsWith("//") || path.includes(".."))
-      throw new Error("接口路径无效");
-    if (!options.public && !secure) throw new ApiError("请先配置管理路径");
+      throw new Error(translate("接口路径无效"));
+    if (!options.public && !secure)
+      throw new ApiError(translate("请先配置管理路径"));
     const url = new URL(
       base.href.replace(/\/$/, "") +
         "/api/v2" +
         (options.public ? "" : "/" + secure) +
         path,
     );
-    const headers = new Headers({ "Content-Language": "zh-CN" });
+    const headers = new Headers({ "Content-Language": getLanguage() });
     if (!options.public) {
       const token = connection.token();
-      if (!token) throw new ApiError("请先登录管理账户", 401);
+      if (!token) throw new ApiError(translate("请先登录管理账户"), 401);
       headers.set("Authorization", token);
     }
     const isForm = typeof FormData !== "undefined" && body instanceof FormData;
@@ -89,8 +93,8 @@ export function createHttp(connection: Connection) {
       if (options.signal?.aborted) throw error;
       throw new ApiError(
         method === "POST"
-          ? "请求结果未确认，请刷新记录核对后再操作，避免重复提交。"
-          : "网络暂时不可用，请重试。",
+          ? translate("请求结果未确认，请刷新记录核对后再操作，避免重复提交。")
+          : translate("网络暂时不可用，请重试。"),
         0,
         method === "POST",
       );
@@ -99,8 +103,8 @@ export function createHttp(connection: Connection) {
       connection.onUnauthorized?.();
       throw new ApiError(
         response.status === 401
-          ? "登录已过期，请重新登录。"
-          : "当前账户没有管理权限。",
+          ? translate("登录已过期，请重新登录。")
+          : translate("当前账户没有管理权限。"),
         response.status,
       );
     }
@@ -108,8 +112,17 @@ export function createHttp(connection: Connection) {
       options.blob &&
       response.ok &&
       !response.headers.get("content-type")?.includes("json")
-    )
-      return await response.blob();
+    ) {
+      try {
+        return await checkedDownload(await response.blob());
+      } catch (e) {
+        throw new ApiError(
+          e instanceof Error ? e.message : translate("后端未返回 CSV 文件"),
+          response.status,
+          method === "POST",
+        );
+      }
+    }
     const content = await response.text();
     let value: unknown;
     if (!content && response.ok) return { data: true };
@@ -117,7 +130,7 @@ export function createHttp(connection: Connection) {
       value = JSON.parse(content);
     } catch {
       throw new ApiError(
-        "接口返回了非 JSON 内容，请检查后端地址和代理配置。",
+        translate("接口返回了非 JSON 内容，请检查后端地址和代理配置。"),
         response.status,
       );
     }
@@ -135,9 +148,13 @@ export function createHttp(connection: Connection) {
         response.status,
       );
     }
-    return options.blob
-      ? new Blob([content], { type: "application/json" })
-      : value;
+    if (options.blob)
+      throw new ApiError(
+        translate("后端未返回 CSV 文件"),
+        response.status,
+        method === "POST",
+      );
+    return value;
   };
 }
 export type Requester = ReturnType<typeof createHttp>;

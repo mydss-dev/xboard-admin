@@ -8,6 +8,12 @@ export function queryParams(
   userId: string,
 ): RecordData {
   const params: RecordData = { ...spec.params };
+  if (spec.pagination === "plugin") {
+    params.current = page;
+    params.pageSize = size;
+    if (search) params.search = search;
+    return params;
+  }
   if (spec.pagination === "gift" || spec.pagination === "logs") {
     params.page = page;
     params.per_page = size;

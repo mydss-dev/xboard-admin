@@ -1,3 +1,4 @@
+import { t as translate } from "./i18n.ts";
 import { get, set, type Field, type RecordData } from "./types.ts";
 export function fieldValue(field: Field, row: RecordData): unknown {
   const existing = get(row, field.key);
@@ -40,22 +41,27 @@ export function formPayload(
     ) {
       const shown = Number(value);
       if (field.min !== undefined && shown < field.min)
-        throw new Error(`${field.label} 不能小于 ${field.min}`);
+        throw new Error(
+          translate("{0} 不能小于 {1}", [field.label, field.min]),
+        );
       if (field.max !== undefined && shown > field.max)
-        throw new Error(`${field.label} 不能大于 ${field.max}`);
+        throw new Error(
+          translate("{0} 不能大于 {1}", [field.label, field.max]),
+        );
       if (!field.scale && field.step === 1 && !Number.isInteger(shown))
-        throw new Error(`${field.label} 必须为整数`);
+        throw new Error(translate("{0} 必须为整数", [field.label]));
     }
     if (
       field.kind === "email" &&
       value &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value))
     )
-      throw new Error(`${field.label} 格式不正确`);
+      throw new Error(translate("{0} 格式不正确", [field.label]));
     if (field.key === "password" && value && String(value).length < 8)
-      throw new Error(`${field.label} 至少需要 8 个字符`);
+      throw new Error(translate("{0} 至少需要 8 个字符", [field.label]));
     if (field.kind === "password" && !value) {
-      if (field.required) throw new Error(`请填写${field.label}`);
+      if (field.required)
+        throw new Error(translate("请填写{0}", [field.label]));
       continue;
     }
     if (field.kind === "json") {
@@ -65,7 +71,9 @@ export function formPayload(
         try {
           value = JSON.parse(String(value));
         } catch {
-          throw new Error(`${field.label} 的格式不正确，请检查。`);
+          throw new Error(
+            translate("{0} 的格式不正确，请检查。", [field.label]),
+          );
         }
       }
     } else if (field.kind === "date")
@@ -100,19 +108,19 @@ export function formPayload(
         value === "" ||
         (Array.isArray(value) && !value.length))
     )
-      throw new Error(`请填写${field.label}`);
+      throw new Error(translate("请填写{0}", [field.label]));
     if (
       field.kind === "number" &&
       value !== null &&
       !Number.isFinite(Number(value))
     )
-      throw new Error(`${field.label} 必须是有效数字`);
+      throw new Error(translate("{0} 必须是有效数字", [field.label]));
     if (
       field.kind === "date" &&
       value !== null &&
       !Number.isFinite(Number(value))
     )
-      throw new Error(`${field.label} 不是有效时间`);
+      throw new Error(translate("{0} 不是有效时间", [field.label]));
     const root = field.key.split(".")[0];
     if (
       !(root in payload) &&

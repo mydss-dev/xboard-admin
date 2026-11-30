@@ -1,3 +1,6 @@
+import { t as translate } from "../core/i18n.ts";
+import { ApiError } from "../core/http";
+import { UserExportDialog } from "./user-export-dialog";
 import { queryParams } from "../core/list-params";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -66,6 +69,7 @@ export function ResourcePage({
     userId = params.get("user_id") || "";
   const [editor, setEditor] = useState<RecordData | null>(null),
     [sorting, setSorting] = useState(false),
+    [exporting, setExporting] = useState(false),
     [menuRow, setMenuRow] = useState<RecordData | null>(null),
     [creating, setCreating] = useState(false),
     [action, setAction] = useState<{ action: Action; row: RecordData } | null>(
@@ -156,24 +160,39 @@ export function ResourcePage({
       await queryClient.invalidateQueries({ queryKey: ["records"] });
       await queryClient.invalidateQueries({ queryKey: ["options"] });
     } catch {
-      notify("操作已提交，列表刷新失败，请重新读取核对。");
+      notify(translate("操作已提交，列表刷新失败，请重新读取核对。"));
     }
   }
   async function save(payload: RecordData) {
     const path = creating ? spec.create : spec.save;
-    if (!path) throw new Error("当前模块不支持这项操作");
+    if (!path) throw new Error(translate("当前模块不支持这项操作"));
     let body = { ...payload };
     if (!creating && editor) {
       body[identity] = editor[identity];
       if (spec.id === "users") body = userPayload(body, editor);
     }
-    await runtime.request("POST", path, body);
+    const csv = creating && spec.id === "users" && body.download_csv === true;
+    let result;
+    try {
+      result = await runtime.request("POST", path, body, { blob: csv });
+    } catch (e) {
+      if (csv && e instanceof ApiError && e.uncertain) {
+        setEditor(null);
+        setCreating(false);
+        await refresh();
+        notify(translate("创建结果未确认，请刷新核对，避免重复创建。"));
+        return;
+      }
+      throw e;
+    }
+    if (csv && result instanceof Blob && !result.type.includes("json"))
+      downloadBlob(result, "generated-users.csv");
     setEditor(null);
     setCreating(false);
     notify(
       runtime.session?.mode === "demo"
-        ? "演示数据已保存"
-        : "已保存，正在刷新记录",
+        ? translate("演示数据已保存")
+        : translate("已保存，正在刷新记录"),
     );
     await refresh();
   }
@@ -200,9 +219,13 @@ export function ResourcePage({
           invite_user_email: record(current.invite_user).email ?? "",
         };
       setCreating(false);
-      setEditor(current);
+      setEditor(
+        spec.id === "plans" ? { ...current, force_update: false } : current,
+      );
     } catch (e) {
-      setOperationError(e instanceof Error ? e.message : "无法读取详情");
+      setOperationError(
+        e instanceof Error ? e.message : translate("无法读取详情"),
+      );
     }
   }
   async function showDetail(row: RecordData) {
@@ -219,7 +242,7 @@ export function ResourcePage({
         : { data: row };
       setDetail(record(response).data as RecordData);
     } catch (e) {
-      setOperationError(e instanceof Error ? e.message : "读取失败");
+      setOperationError(e instanceof Error ? e.message : translate("读取失败"));
     }
   }
   async function runAction(fields: RecordData = {}) {
@@ -251,12 +274,13 @@ export function ResourcePage({
       });
       setAction(null);
       if (item.result === "file") {
-        if (!(result instanceof Blob)) throw new Error("导出响应格式错误");
+        if (!(result instanceof Blob))
+          throw new Error(translate("导出响应格式错误"));
         downloadBlob(
           result,
           spec.id + "-export-" + new Date().toISOString().slice(0, 10) + ".txt",
         );
-        notify("导出文件已下载");
+        notify(translate("导出文件已下载"));
       } else if (item.result) {
         const data = record(result).data;
         if (item.result === "text")
@@ -265,11 +289,11 @@ export function ResourcePage({
           });
         else setDetail({ 记录: data });
       } else {
-        notify("操作已完成");
+        notify(translate("操作已完成"));
         await refresh();
       }
     } catch (e) {
-      const message = e instanceof Error ? e.message : "操作失败";
+      const message = e instanceof Error ? e.message : translate("操作失败");
       setOperationError(message);
       throw e;
     } finally {
@@ -285,12 +309,16 @@ export function ResourcePage({
       exportRows(selectedRows.length ? selectedRows : view, columns),
       `${spec.id}-${new Date().toISOString().slice(0, 10)}.csv`,
     );
-    notify(`已导出${selectedRows.length ? "所选" : "当前页"}记录`);
+    notify(
+      translate("已导出{0}记录", [selectedRows.length ? "所选" : "当前页"]),
+    );
   };
   const rowActions = (row: RecordData): ReactNode => (
     <button
       className="icon-button"
-      aria-label={`管理${text(row.name ?? row.email ?? row.title ?? row[identity])}`}
+      aria-label={translate("管理{0}", [
+        text(row.name ?? row.email ?? row.title ?? row[identity]),
+      ])}
       onClick={() => setMenuRow(row)}
     >
       <Ellipsis size={19} />
@@ -300,8 +328,8 @@ export function ResourcePage({
     <>
       <PageHeading
         eyebrow={spec.section}
-        title={spec.title}
-        description={spec.description}
+        title={translate(spec.title)}
+        description={translate(spec.description)}
       >
         {spec.sortPath && (
           <button
@@ -309,7 +337,7 @@ export function ResourcePage({
             onClick={() => setSorting(true)}
             disabled={!rows.length}
           >
-            调整排序
+            {translate("调整排序")}
           </button>
         )}
         <button
@@ -318,15 +346,19 @@ export function ResourcePage({
           disabled={list.isFetching}
         >
           <RefreshCw size={15} className={list.isFetching ? "spin" : ""} />
-          刷新
+          {translate("刷新")}
         </button>
         <button
           className="button secondary"
-          onClick={exportPage}
-          disabled={!view.length}
+          onClick={() =>
+            spec.id === "users" ? setExporting(true) : exportPage()
+          }
+          disabled={spec.id !== "users" && !view.length}
         >
           <ArrowDownToLine size={15} />
-          导出当前页
+          {spec.id === "users"
+            ? translate("导出用户")
+            : translate("导出当前页")}
         </button>
         {spec.create && (
           <button
@@ -337,7 +369,7 @@ export function ResourcePage({
             }}
           >
             <Plus size={16} />
-            新建
+            {translate("新建")}
           </button>
         )}
       </PageHeading>
@@ -345,8 +377,11 @@ export function ResourcePage({
         {selectedRows.length > 0 && (
           <div className="selection-bar">
             <Check size={16} />
-            <strong>已选择 {selectedRows.length} 条</strong>
-            <button onClick={exportPage}>导出所选</button>
+            <strong>
+              {translate("已选择")}
+              {selectedRows.length} {translate("条")}
+            </strong>
+            <button onClick={exportPage}>{translate("导出所选")}</button>
             {spec.id === "users" && (
               <button
                 onClick={() =>
@@ -360,11 +395,13 @@ export function ResourcePage({
                         user_ids: selectedRows.map((r) => r.id),
                       },
                     },
-                    row: { name: `${selectedRows.length} 位用户` },
+                    row: {
+                      name: translate("{0} 位用户", [selectedRows.length]),
+                    },
                   })
                 }
               >
-                禁用所选
+                {translate("禁用所选")}
               </button>
             )}
             {spec.id === "nodes" && (
@@ -397,11 +434,30 @@ export function ResourcePage({
                         ],
                         payload: { ids: selectedRows.map((r) => r.id) },
                       },
-                      row: { name: `${selectedRows.length} 个节点` },
+                      row: {
+                        name: translate("{0} 个节点", [selectedRows.length]),
+                      },
                     })
                   }
                 >
-                  批量修改
+                  {translate("批量修改")}
+                </button>
+                <button
+                  onClick={() =>
+                    setAction({
+                      action: {
+                        label: "批量重置节点流量",
+                        path: "/server/manage/batchResetTraffic",
+                        danger: true,
+                        payload: { ids: selectedRows.map((r) => r.id) },
+                      },
+                      row: {
+                        name: translate("{0} 个节点", [selectedRows.length]),
+                      },
+                    })
+                  }
+                >
+                  {translate("批量重置流量")}
                 </button>
                 <button
                   onClick={() =>
@@ -412,15 +468,19 @@ export function ResourcePage({
                         danger: true,
                         payload: { ids: selectedRows.map((r) => r.id) },
                       },
-                      row: { name: `${selectedRows.length} 个节点` },
+                      row: {
+                        name: translate("{0} 个节点", [selectedRows.length]),
+                      },
                     })
                   }
                 >
-                  批量删除
+                  {translate("批量删除")}
                 </button>
               </>
             )}
-            <button onClick={() => setSelected([])}>取消选择</button>
+            <button onClick={() => setSelected([])}>
+              {translate("取消选择")}
+            </button>
           </div>
         )}
         <div className="list-toolbar">
@@ -430,25 +490,29 @@ export function ResourcePage({
             </span>
             <div>
               <strong>
-                {list.isLoading ? "正在读取…" : `${total} 条记录`}
+                {list.isLoading
+                  ? translate("正在读取…")
+                  : translate("{0} 条记录", [total])}
               </strong>
               <small>
                 {runtime.session?.mode === "demo"
-                  ? "独立演示数据"
-                  : "来自已连接的管理后台"}
+                  ? translate("独立演示数据")
+                  : translate("来自已连接的管理后台")}
               </small>
             </div>
           </div>
           <div className="resource-filters">
-            {spec.searchKey || !spec.pagination ? (
+            {spec.searchKey ||
+            !spec.pagination ||
+            spec.pagination === "plugin" ? (
               <label className="search-input">
                 <Search size={16} />
                 <input
-                  aria-label={`搜索${spec.title}`}
+                  aria-label={translate("搜索{0}", [translate(spec.title)])}
                   placeholder={
                     spec.id === "users"
-                      ? "搜索用户邮箱或 ID…"
-                      : "搜索" + spec.title + "…"
+                      ? translate("搜索用户邮箱或 ID…")
+                      : translate("搜索{0}", [translate(spec.title)]) + "…"
                   }
                   value={search}
                   onChange={(e) => {
@@ -460,29 +524,29 @@ export function ResourcePage({
             ) : null}
             {["users", "orders", "tickets"].includes(spec.id) && (
               <select
-                aria-label="状态筛选"
+                aria-label={translate("状态筛选")}
                 value={status}
                 onChange={(e) => {
                   patch({ status: e.target.value, page: null });
                   setSelected([]);
                 }}
               >
-                <option value="">全部状态</option>
+                <option value="">{translate("全部状态")}</option>
                 {spec.id === "users" ? (
                   <>
-                    <option value="0">账户正常</option>
-                    <option value="1">账户禁用</option>
+                    <option value="0">{translate("账户正常")}</option>
+                    <option value="1">{translate("账户禁用")}</option>
                   </>
                 ) : spec.id === "tickets" ? (
                   <>
-                    <option value="0">待处理</option>
-                    <option value="1">已关闭</option>
+                    <option value="0">{translate("待处理")}</option>
+                    <option value="1">{translate("已关闭")}</option>
                   </>
                 ) : (
                   <>
-                    <option value="0">待支付</option>
-                    <option value="3">已完成</option>
-                    <option value="2">已取消</option>
+                    <option value="0">{translate("待支付")}</option>
+                    <option value="3">{translate("已完成")}</option>
+                    <option value="2">{translate("已取消")}</option>
                   </>
                 )}
               </select>
@@ -494,7 +558,7 @@ export function ResourcePage({
             <>
               <FilterLookup
                 source="plans"
-                label="订阅套餐"
+                label={translate("订阅套餐")}
                 value={params.get("plan_id") || ""}
                 change={(v) => {
                   patch({ plan_id: v, page: null });
@@ -503,7 +567,7 @@ export function ResourcePage({
               />
               <FilterLookup
                 source="groups"
-                label="权限组"
+                label={translate("权限组")}
                 value={params.get("group_id") || ""}
                 change={(v) => {
                   patch({ group_id: v, page: null });
@@ -511,34 +575,36 @@ export function ResourcePage({
                 }}
               />
               <select
-                aria-label="用户排序"
+                aria-label={translate("用户排序")}
                 value={params.get("sort") || ""}
                 onChange={(e) => patch({ sort: e.target.value, page: null })}
               >
-                <option value="">最新注册</option>
-                <option value="balance">余额从高到低</option>
-                <option value="traffic">已用流量从高到低</option>
+                <option value="">{translate("最新注册")}</option>
+                <option value="balance">{translate("余额从高到低")}</option>
+                <option value="traffic">{translate("已用流量从高到低")}</option>
               </select>
             </>
           )}
           {spec.id === "nodes" && (
             <select
-              aria-label="节点协议筛选"
+              aria-label={translate("节点协议筛选")}
               value={params.get("type") || ""}
               onChange={(e) => patch({ type: e.target.value, page: null })}
             >
-              <option value="">全部协议</option>
+              <option value="">{translate("全部协议")}</option>
               {Object.entries(protocols).map(([value, label]) => (
                 <option key={value} value={value}>
-                  {label}
+                  {translate(label)}
                 </option>
               ))}
             </select>
           )}
           <details className="column-menu">
-            <summary className="button secondary">显示列</summary>
+            <summary className="button secondary">
+              {translate("显示列")}
+            </summary>
             <div className="column-popover">
-              <strong>自定义显示列</strong>
+              <strong>{translate("自定义显示列")}</strong>
               {spec.columns.slice(1).map((c) => (
                 <label key={c.key}>
                   <input
@@ -552,7 +618,7 @@ export function ResourcePage({
                       )
                     }
                   />
-                  {c.label}
+                  {translate(c.label)}
                 </label>
               ))}
             </div>
@@ -560,12 +626,13 @@ export function ResourcePage({
         </div>
         {userId && (
           <div className="filter-summary">
-            正在查看用户 ID {userId} 的记录
+            {translate("正在查看用户 ID")}
+            {userId} {translate("的记录")}
             <button
               className="text-link"
               onClick={() => patch({ user_id: null, page: null })}
             >
-              清除筛选
+              {translate("清除筛选")}
             </button>
           </div>
         )}
@@ -581,9 +648,11 @@ export function ResourcePage({
           <Loading />
         ) : !view.length ? (
           <Empty
-            title="暂无匹配记录"
+            title={translate("暂无匹配记录")}
             description={
-              query || status ? "请调整搜索或筛选条件。" : "当前还没有记录。"
+              query || status
+                ? translate("请调整搜索或筛选条件。")
+                : translate("当前还没有记录。")
             }
           />
         ) : (
@@ -594,7 +663,7 @@ export function ResourcePage({
                   <tr>
                     <th className="check-cell">
                       <input
-                        aria-label="选择本页"
+                        aria-label={translate("选择本页")}
                         type="checkbox"
                         checked={
                           view.length > 0 &&
@@ -612,9 +681,9 @@ export function ResourcePage({
                       />
                     </th>
                     {columns.map((c) => (
-                      <th key={c.key}>{c.label}</th>
+                      <th key={c.key}>{translate(c.label)}</th>
                     ))}
-                    <th className="action-cell">操作</th>
+                    <th className="action-cell">{translate("操作")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -622,7 +691,7 @@ export function ResourcePage({
                     <tr key={String(row[identity] ?? index)}>
                       <td className="check-cell">
                         <input
-                          aria-label={`选择记录${row[identity]}`}
+                          aria-label={translate("选择记录{0}", [row[identity]])}
                           type="checkbox"
                           checked={selected.includes(String(row[identity]))}
                           onChange={(e) =>
@@ -668,7 +737,7 @@ export function ResourcePage({
                   <dl>
                     {columns.slice(1).map((c) => (
                       <div key={c.key}>
-                        <dt>{c.label}</dt>
+                        <dt>{translate(c.label)}</dt>
                         <dd>
                           <Cell row={row} column={c} />
                         </dd>
@@ -682,13 +751,20 @@ export function ResourcePage({
         )}
         <div className="table-footer">
           <span>
-            共 {total} 条
-            {selectedRows.length > 0 && <> · 已选择 {selectedRows.length} 条</>}
+            {translate("共")}
+            {total} {translate("条")}
+            {selectedRows.length > 0 && (
+              <>
+                {" "}
+                {translate("· 已选择")}
+                {selectedRows.length} {translate("条")}
+              </>
+            )}
           </span>
           <div className="pagination">
             <button
               className="icon-button"
-              aria-label="上一页"
+              aria-label={translate("上一页")}
               disabled={page === 1 || list.isFetching}
               onClick={() => {
                 patch({ page: String(page - 1) });
@@ -702,7 +778,7 @@ export function ResourcePage({
             </span>
             <button
               className="icon-button"
-              aria-label="下一页"
+              aria-label={translate("下一页")}
               disabled={page >= lastPage || list.isFetching}
               onClick={() => {
                 patch({ page: String(page + 1) });
@@ -716,7 +792,7 @@ export function ResourcePage({
       </section>
       {menuRow && (
         <Modal
-          title="管理记录"
+          title={translate("管理记录")}
           description={text(
             menuRow.email ?? menuRow.name ?? menuRow.title ?? menuRow[identity],
           )}
@@ -730,7 +806,7 @@ export function ResourcePage({
                   setMenuRow(null);
                 }}
               >
-                编辑资料
+                {translate("编辑资料")}
                 <ArrowRight size={14} />
               </button>
             )}
@@ -740,7 +816,7 @@ export function ResourcePage({
                 setMenuRow(null);
               }}
             >
-              查看详情
+              {translate("查看详情")}
               <ArrowRight size={14} />
             </button>
             {(spec.actions ?? [])
@@ -755,7 +831,7 @@ export function ResourcePage({
                     setMenuRow(null);
                   }}
                 >
-                  {a.label}
+                  {translate(a.label)}
                   <ArrowRight size={14} />
                 </button>
               ))}
@@ -775,12 +851,20 @@ export function ResourcePage({
                   setMenuRow(null);
                 }}
               >
-                删除记录
+                {translate("删除记录")}
                 <ArrowRight size={14} />
               </button>
             )}
           </div>
         </Modal>
+      )}
+      {exporting && (
+        <UserExportDialog
+          params={requestParams}
+          selected={selectedRows.map((r) => r.id)}
+          close={() => setExporting(false)}
+          notify={notify}
+        />
       )}
       {sorting && (
         <SortDialog
@@ -789,7 +873,7 @@ export function ResourcePage({
           close={() => setSorting(false)}
           saved={async () => {
             setSorting(false);
-            notify("排序已保存");
+            notify(translate("排序已保存"));
             await refresh();
           }}
         />
@@ -808,8 +892,10 @@ export function ResourcePage({
             key={String(editor[identity] ?? "new")}
             fields={
               creating
-                ? (spec.createFields ?? spec.fields ?? [])
-                : (spec.fields ?? [])
+                ? (spec.createFields ?? spec.fields ?? []).filter(
+                    (f) => !f.editOnly,
+                  )
+                : (spec.fields ?? []).filter((f) => !f.createOnly)
             }
             initial={editor}
             onSave={save}
@@ -817,14 +903,14 @@ export function ResourcePage({
               setEditor(null);
               setCreating(false);
             }}
-            label={creating ? "确认创建" : "保存更改"}
+            label={creating ? translate("确认创建") : translate("保存更改")}
           />
         </Modal>
       )}
       {action && (
         <Modal
-          title={action.action.label}
-          description={`${runtime.session?.mode === "demo" ? "演示操作" : "此操作将提交到已连接的后台"} · ${text(action.row.email ?? action.row.name ?? action.row.trade_no ?? action.row[identity])}`}
+          title={translate(action.action.label)}
+          description={`${runtime.session?.mode === "demo" ? translate("演示操作") : translate("此操作将提交到已连接的后台")} · ${text(action.row.email ?? action.row.name ?? action.row.trade_no ?? action.row[identity])}`}
           onClose={() => !busy && setAction(null)}
         >
           {action.action.fields ? (
@@ -833,7 +919,7 @@ export function ResourcePage({
               initial={action.row}
               onSave={runAction}
               onCancel={() => setAction(null)}
-              label="确认提交"
+              label={translate("确认提交")}
             />
           ) : (
             <>
@@ -844,8 +930,10 @@ export function ResourcePage({
                   <ShieldCheck size={20} />
                   <p>
                     {action.action.danger
-                      ? "此操作可能影响账户、订阅或关联业务，请确认后继续。"
-                      : "确认执行这项操作？"}
+                      ? translate(
+                          "此操作可能影响账户、订阅或关联业务，请确认后继续。",
+                        )
+                      : translate("确认执行这项操作？")}
                   </p>
                 </div>
                 {operationError && (
@@ -860,7 +948,7 @@ export function ResourcePage({
                   disabled={busy}
                   onClick={() => setAction(null)}
                 >
-                  取消
+                  {translate("取消")}
                 </button>
                 <button
                   disabled={busy}
@@ -872,7 +960,7 @@ export function ResourcePage({
                   ) : (
                     <Check size={15} />
                   )}
-                  确认执行
+                  {translate("确认执行")}
                 </button>
               </div>
             </>
@@ -882,7 +970,7 @@ export function ResourcePage({
       {detail && (
         <Modal
           title={spec.title + "详情"}
-          description="查看当前记录及关联信息"
+          description={translate("查看当前记录及关联信息")}
           onClose={() => setDetail(null)}
           drawer
         >
@@ -894,7 +982,7 @@ export function ResourcePage({
                   to={`/orders?user_id=${detail.id}`}
                   onClick={() => setDetail(null)}
                 >
-                  TA 的订单
+                  {translate("TA 的订单")}
                   <ArrowRight size={14} />
                 </Link>
                 <Link
@@ -902,7 +990,7 @@ export function ResourcePage({
                   to={`/users?q=${encodeURIComponent(String(detail.id))}`}
                   onClick={() => setDetail(null)}
                 >
-                  返回用户
+                  {translate("返回用户")}
                 </Link>
               </div>
             )}
@@ -915,14 +1003,16 @@ export function ResourcePage({
                   setDetail(null);
                 }}
               >
-                回复工单
+                {translate("回复工单")}
               </button>
             )}
           </div>
           <div className="drawer-footer">
             <ShieldCheck size={14} />
             <span>
-              {runtime.session?.mode === "demo" ? "演示记录" : "当前后台记录"}
+              {runtime.session?.mode === "demo"
+                ? translate("演示记录")
+                : translate("当前后台记录")}
             </span>
             {spec.save && (
               <button
@@ -932,14 +1022,14 @@ export function ResourcePage({
                   openEditor(detail);
                 }}
               >
-                编辑资料
+                {translate("编辑资料")}
               </button>
             )}
             <button
               className="button secondary"
               onClick={() => setDetail(null)}
             >
-              关闭
+              {translate("关闭")}
             </button>
           </div>
         </Modal>
@@ -1024,7 +1114,7 @@ function SortDialog({
       );
       await saved();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "保存失败");
+      setError(e instanceof Error ? e.message : translate("保存失败"));
     } finally {
       setBusy(false);
     }
@@ -1032,7 +1122,7 @@ function SortDialog({
   return (
     <Modal
       title={"调整" + spec.title + "排序"}
-      description="使用上移、下移调整顺序，完成后统一保存。"
+      description={translate("使用上移、下移调整顺序，完成后统一保存。")}
       onClose={() => !busy && close()}
     >
       <div className="sort-list">
@@ -1047,14 +1137,14 @@ function SortDialog({
               disabled={index === 0 || busy}
               onClick={() => move(index, -1)}
             >
-              上移
+              {translate("上移")}
             </button>
             <button
               className="button secondary"
               disabled={index === order.length - 1 || busy}
               onClick={() => move(index, 1)}
             >
-              下移
+              {translate("下移")}
             </button>
           </div>
         ))}
@@ -1066,10 +1156,10 @@ function SortDialog({
       )}
       <div className="modal-actions">
         <button className="button secondary" disabled={busy} onClick={close}>
-          取消
+          {translate("取消")}
         </button>
         <button className="button primary" disabled={busy} onClick={submit}>
-          {busy ? "正在保存…" : "保存排序"}
+          {busy ? translate("正在保存…") : translate("保存排序")}
         </button>
       </div>
     </Modal>
@@ -1079,7 +1169,7 @@ export function Loading() {
   return (
     <div className="loading-panel" role="status">
       <LoaderCircle size={22} className="spin" />
-      <span>正在读取数据…</span>
+      <span>{translate("正在读取数据…")}</span>
     </div>
   );
 }
@@ -1093,11 +1183,13 @@ export function ErrorState({
   return (
     <div className="error-panel" role="alert">
       <TriangleAlert size={26} />
-      <h3>读取失败</h3>
-      <p>{error instanceof Error ? error.message : "请稍后重试。"}</p>
+      <h3>{translate("读取失败")}</h3>
+      <p>
+        {error instanceof Error ? error.message : translate("请稍后重试。")}
+      </p>
       <button className="button secondary" onClick={retry}>
         <RefreshCw size={14} />
-        重新读取
+        {translate("重新读取")}
       </button>
     </div>
   );
@@ -1143,7 +1235,7 @@ function Cell({ row, column }: { row: RecordData; column: Column }) {
         {value
           ? datetime(value)
           : column.key === "expired_at"
-            ? "长期有效"
+            ? translate("长期有效")
             : "—"}
       </span>
     );
@@ -1152,7 +1244,13 @@ function Cell({ row, column }: { row: RecordData; column: Column }) {
     const banned = column.key === "banned";
     return (
       <Badge tone={enabled ? (banned ? "red" : "green") : "gray"}>
-        {banned ? (enabled ? "已禁用" : "正常") : enabled ? "是" : "否"}
+        {banned
+          ? enabled
+            ? translate("已禁用")
+            : translate("正常")
+          : enabled
+            ? translate("是")
+            : translate("否")}
       </Badge>
     );
   }
@@ -1251,7 +1349,7 @@ export function DataView({
     detailLabels[key] ??
     key;
   if (data === null || data === undefined)
-    return <p className="muted">暂无记录</p>;
+    return <p className="muted">{translate("暂无记录")}</p>;
   if (Array.isArray(data))
     return (
       <div className="nested-list">
@@ -1262,7 +1360,7 @@ export function DataView({
             </section>
           ))
         ) : (
-          <p className="muted">暂无记录</p>
+          <p className="muted">{translate("暂无记录")}</p>
         )}
       </div>
     );
@@ -1291,7 +1389,7 @@ export function DataView({
                 className="text-link"
                 onClick={() => setRevealed((current) => [...current, key])}
               >
-                点击显示
+                {translate("点击显示")}
               </button>
             );
           else if (value && typeof value === "object" && depth < 4)
@@ -1309,7 +1407,8 @@ export function DataView({
           else if (/(?:_at|_time)$/.test(key))
             display = value ? datetime(value) : "—";
           else if (["u", "d"].includes(key)) display = bytes(value);
-          else if (typeof value === "boolean") display = value ? "是" : "否";
+          else if (typeof value === "boolean")
+            display = value ? translate("是") : translate("否");
           return (
             <div
               className={`data-item ${value && typeof value === "object" ? "nested" : ""}`}

@@ -1,3 +1,4 @@
+import { t as translate } from "../core/i18n.ts";
 import { fieldValue, formPayload } from "../core/form-values";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -21,7 +22,7 @@ export function FormEditor({
   initial,
   onSave,
   onCancel,
-  label = "保存更改",
+  label = translate("保存更改"),
   intro,
 }: {
   fields: Field[];
@@ -75,7 +76,7 @@ export function FormEditor({
       const payload = formPayload(fields, values, initial);
       await onSave(payload);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "保存失败");
+      setError(e instanceof Error ? e.message : translate("保存失败"));
       const field = fields.find(
         (f) => e instanceof Error && e.message.includes(f.label),
       );
@@ -92,17 +93,21 @@ export function FormEditor({
       noValidate
       aria-busy={busy}
     >
-      {intro && <p className="editor-intro">{intro}</p>}
+      {intro && <p className="editor-intro">{translate(intro)}</p>}
       {groups.length > 1 && (
-        <div className="editor-tabs" role="group" aria-label="设置分组">
+        <div
+          className="editor-tabs"
+          role="group"
+          aria-label={translate("设置分组")}
+        >
           {groups.map((g) => (
             <button
               type="button"
-              key={g}
+              key={translate(g)}
               className={group === g ? "active" : ""}
               onClick={() => setGroup(g)}
             >
-              {g}
+              {translate(g)}
             </button>
           ))}
         </div>
@@ -137,7 +142,7 @@ export function FormEditor({
           onClick={onCancel}
           disabled={busy}
         >
-          取消
+          {translate("取消")}
         </button>
         <button className="button primary" disabled={busy} type="submit">
           {busy ? (
@@ -145,7 +150,7 @@ export function FormEditor({
           ) : (
             <Check size={15} />
           )}{" "}
-          {busy ? "正在保存…" : label}
+          {busy ? translate("正在保存…") : translate(label)}
         </button>
       </div>
     </form>
@@ -215,8 +220,8 @@ function FieldInput({
     return (
       <label className="toggle-field" htmlFor={id}>
         <span>
-          <strong>{field.label}</strong>
-          {field.hint && <small>{field.hint}</small>}
+          <strong>{translate(field.label)}</strong>
+          {field.hint && <small>{translate(field.hint)}</small>}
         </span>
         <input
           id={id}
@@ -277,27 +282,30 @@ function FieldInput({
           value={String(value ?? "")}
           onChange={(e) => onChange(e.target.value)}
         >
-          <option value="">请选择{field.label}</option>
+          <option value="">
+            {translate("请选择")}
+            {translate(field.label)}
+          </option>
           {choices.map((o) => (
             <option key={String(o.value)} value={String(o.value)}>
-              {o.label}
+              {translate(o.label)}
             </option>
           ))}
         </select>
         {optionsQuery.isError && (
           <small className="error-text">
-            选项加载失败{" "}
+            {translate("选项加载失败")}{" "}
             <button
               type="button"
               className="text-link"
               onClick={() => optionsQuery.refetch()}
             >
-              重试
+              {translate("重试")}
             </button>
           </small>
         )}
         {optionsQuery.data?.length === 1000 && (
-          <small>仅显示前 1000 项，请缩小数据范围后配置。</small>
+          <small>{translate("仅显示前 1000 项，请缩小数据范围后配置。")}</small>
         )}
       </>
     );
@@ -321,12 +329,14 @@ function FieldInput({
                 );
               }}
             />
-            {o.label}
+            {translate(o.label)}
           </label>
         ))}
         {!choices.length && (
           <small>
-            {optionsQuery.isLoading ? "正在读取选项…" : "暂无可选项目"}
+            {optionsQuery.isLoading
+              ? translate("正在读取选项…")
+              : translate("暂无可选项目")}
           </small>
         )}
         {optionsQuery.isError && (
@@ -335,7 +345,7 @@ function FieldInput({
             className="text-link"
             onClick={() => optionsQuery.refetch()}
           >
-            选项加载失败，点击重试
+            {translate("选项加载失败，点击重试")}
           </button>
         )}
       </div>
@@ -347,7 +357,7 @@ function FieldInput({
         rows={3}
         value={Array.isArray(value) ? value.join("\n") : String(value ?? "")}
         onChange={(e) => onChange(e.target.value.split("\n").filter(Boolean))}
-        placeholder="每行一项"
+        placeholder={translate("每行一项")}
       />
     );
   else
@@ -378,11 +388,11 @@ function FieldInput({
   return (
     <div className="managed-label">
       <label htmlFor={id}>
-        {field.label}
+        {translate(field.label)}
         {required && <i> *</i>}
       </label>
       {control}
-      {field.hint && <small>{field.hint}</small>}
+      {field.hint && <small>{translate(field.hint)}</small>}
     </div>
   );
 }
@@ -438,17 +448,17 @@ function GatewayEditor({
   return (
     <div className="protocol-editor">
       <div className="protocol-toolbar">
-        <strong>支付网关参数</strong>
+        <strong>{translate("支付网关参数")}</strong>
         <button
           type="button"
           className="text-link"
           onClick={() => setRaw((v) => !v)}
         >
-          {raw ? "返回表单" : "高级配置原文"}
+          {raw ? translate("返回表单") : translate("高级配置原文")}
         </button>
       </div>
       {query.isLoading ? (
-        <small>正在读取网关配置…</small>
+        <small>{translate("正在读取网关配置…")}</small>
       ) : raw || !schema.length ? (
         <textarea
           className="code-input"
@@ -475,7 +485,7 @@ function GatewayEditor({
       )}
       {query.isError && (
         <small className="error-text">
-          网关表单读取失败，可重新读取或核对高级配置原文。
+          {translate("网关表单读取失败，可重新读取或核对高级配置原文。")}
         </small>
       )}
     </div>
@@ -500,7 +510,7 @@ function HtmlEditor({
           onClick={() => setPreview(false)}
         >
           <Code2 size={14} />
-          编辑正文
+          {translate("编辑正文")}
         </button>
         <button
           type="button"
@@ -508,7 +518,7 @@ function HtmlEditor({
           onClick={() => setPreview(true)}
         >
           <Eye size={14} />
-          预览
+          {translate("预览")}
         </button>
       </div>
       {preview ? (
@@ -522,7 +532,7 @@ function HtmlEditor({
           rows={12}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="支持 HTML 正文"
+          placeholder={translate("支持 HTML 正文")}
         />
       )}
     </div>
@@ -624,7 +634,7 @@ function ProtocolEditor({
           className="text-link"
           onClick={() => setRaw((v) => !v)}
         >
-          {raw ? "返回表单" : "高级配置原文"}
+          {raw ? translate("返回表单") : translate("高级配置原文")}
         </button>
       </div>
       {raw ? (
@@ -639,7 +649,7 @@ function ProtocolEditor({
         <div className="protocol-fields">
           {(protocolFields[type] ?? []).map((field) => (
             <label key={field.key}>
-              <span>{field.label}</span>
+              <span>{translate(field.label)}</span>
               {field.options ? (
                 <select
                   value={text(get(data, field.key) ?? field.initial)}
@@ -647,7 +657,7 @@ function ProtocolEditor({
                 >
                   {field.options.map((o) => (
                     <option key={String(o.value)} value={String(o.value)}>
-                      {o.label}
+                      {translate(o.label)}
                     </option>
                   ))}
                 </select>
@@ -662,7 +672,7 @@ function ProtocolEditor({
           ))}
           {["vmess", "vless", "trojan"].includes(type) && (
             <label>
-              <span>TLS 服务器名称</span>
+              <span>{translate("TLS 服务器名称")}</span>
               <input
                 value={String(get(data, "tls_settings.server_name") ?? "")}
                 onChange={(e) => {
@@ -675,7 +685,9 @@ function ProtocolEditor({
           )}
         </div>
       )}
-      <small>保存会保留未修改的高级参数。协议切换后请核对全部配置。</small>
+      <small>
+        {translate("保存会保留未修改的高级参数。协议切换后请核对全部配置。")}
+      </small>
     </div>
   );
 }

@@ -1,6 +1,9 @@
+import { t as translate } from "../core/i18n.ts";
 import { dynamicFields as schemaFields } from "../core/dynamic-fields";
+import { Link } from "react-router-dom";
+import { pluginMenus } from "./plugin-runtime";
 import { useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Package, Settings2, Upload, LoaderCircle } from "lucide-react";
 import { useRuntime } from "../core/runtime";
 import { record, text, type RecordData, type Field } from "../core/types";
@@ -15,8 +18,10 @@ export function ExtensionsPage({
   kind: "plugins" | "themes";
   notify: (s: string) => void;
 }) {
+  const queryClient = useQueryClient();
   const runtime = useRuntime(),
     isPlugin = kind === "plugins";
+  const [pluginType, setPluginType] = useState("");
   const [file, setFile] = useState<File | null>(null),
     [upload, setUpload] = useState(false),
     [editing, setEditing] = useState<{
@@ -34,12 +39,18 @@ export function ExtensionsPage({
     [error, setError] = useState("");
   const latch = useRef(false);
   const query = useQuery({
-    queryKey: ["extensions", kind, runtime.session?.mode],
+    queryKey: [
+      "extensions",
+      kind,
+      runtime.session?.mode,
+      ...(pluginType ? [pluginType] : []),
+    ],
     queryFn: async () =>
       record(
         await runtime.request(
           "GET",
           isPlugin ? "/plugin/getPlugins" : "/theme/getThemes",
+          isPlugin && pluginType ? { type: pluginType } : {},
         ),
       ),
   });
@@ -76,7 +87,7 @@ export function ExtensionsPage({
         : config;
       setEditing({ row, schema, values });
     } catch (e) {
-      setError(e instanceof Error ? e.message : "配置读取失败");
+      setError(e instanceof Error ? e.message : translate("配置读取失败"));
     }
   }
   async function save(values: RecordData) {
@@ -89,8 +100,11 @@ export function ExtensionsPage({
         : { name: editing.row.name, config: values },
     );
     setEditing(null);
-    notify("配置已保存");
+    notify(translate("配置已保存"));
     await query.refetch();
+    await queryClient.invalidateQueries({
+      queryKey: ["extensions", "plugins", runtime.session?.mode],
+    });
   }
   async function execute() {
     if (!action || latch.current) return;
@@ -105,10 +119,13 @@ export function ExtensionsPage({
           : { name: action.row.name };
       await runtime.request("POST", action.path, body);
       setAction(null);
-      notify("操作已完成");
+      notify(translate("操作已完成"));
       await query.refetch();
+      await queryClient.invalidateQueries({
+        queryKey: ["extensions", "plugins", runtime.session?.mode],
+      });
     } catch (e) {
-      setError(e instanceof Error ? e.message : "操作失败");
+      setError(e instanceof Error ? e.message : translate("操作失败"));
     } finally {
       latch.current = false;
       setBusy(false);
@@ -121,9 +138,9 @@ export function ExtensionsPage({
     setError("");
     try {
       if (!file.name.toLowerCase().endsWith(".zip"))
-        throw new Error("请选择 ZIP 安装包");
+        throw new Error(translate("请选择 ZIP 安装包"));
       if (!isPlugin && file.size > 10 * 1024 * 1024)
-        throw new Error("主题包不能超过 10 MB");
+        throw new Error(translate("主题包不能超过 10 MB"));
       const data = new FormData();
       data.append("file", file);
       await runtime.request(
@@ -133,10 +150,13 @@ export function ExtensionsPage({
       );
       setUpload(false);
       setFile(null);
-      notify("安装包已上传");
+      notify(translate("安装包已上传"));
       await query.refetch();
+      await queryClient.invalidateQueries({
+        queryKey: ["extensions", "plugins", runtime.session?.mode],
+      });
     } catch (e) {
-      setError(e instanceof Error ? e.message : "上传失败");
+      setError(e instanceof Error ? e.message : translate("上传失败"));
     } finally {
       latch.current = false;
       setBusy(false);
@@ -150,15 +170,15 @@ export function ExtensionsPage({
     <>
       <PageHeading
         eyebrow="EXTENSIONS"
-        title={isPlugin ? "插件管理" : "主题管理"}
+        title={isPlugin ? translate("插件管理") : translate("主题管理")}
         description={
           isPlugin
-            ? "维护扩展功能、安装状态与配置。"
-            : "管理用户端主题、外观与安装包。"
+            ? translate("维护扩展功能、安装状态与配置。")
+            : translate("管理用户端主题、外观与安装包。")
         }
       >
         <button className="button secondary" onClick={() => query.refetch()}>
-          刷新列表
+          {translate("刷新列表")}
         </button>
         <button
           className="button primary"
@@ -168,9 +188,22 @@ export function ExtensionsPage({
           }}
         >
           <Upload size={15} />
-          上传安装包
+          {translate("上传安装包")}
         </button>
       </PageHeading>
+      {isPlugin && (
+        <label className="list-toolbar">
+          <select
+            aria-label="Plugin type"
+            value={pluginType}
+            onChange={(e) => setPluginType(e.target.value)}
+          >
+            <option value="">{translate("全部")}</option>
+            <option value="feature">{translate("功能")}</option>
+            <option value="payment">{translate("支付方式")}</option>
+          </select>
+        </label>
+      )}
       {error && !editing && !action && !upload && (
         <div role="alert" className="inline-error">
           {error}
@@ -182,7 +215,9 @@ export function ExtensionsPage({
         <ErrorState error={query.error} retry={() => query.refetch()} />
       ) : !rows.length ? (
         <div className="card">
-          <Empty title={isPlugin ? "暂无插件" : "暂无主题"} />
+          <Empty
+            title={isPlugin ? translate("暂无插件") : translate("暂无主题")}
+          />
         </div>
       ) : (
         <div className="extensions-grid">
@@ -208,31 +243,43 @@ export function ExtensionsPage({
                 >
                   {isPlugin
                     ? row.is_enabled
-                      ? "已启用"
+                      ? translate("已启用")
                       : row.is_installed
-                        ? "已安装"
-                        : "未安装"
+                        ? translate("已安装")
+                        : translate("未安装")
                     : row.name === response.active
-                      ? "使用中"
-                      : "可用"}
+                      ? translate("使用中")
+                      : translate("可用")}
                 </Badge>
               </div>
               <h2>{text(row.name)}</h2>
               <small>{text(row.version)}</small>
               <p>{text(row.description)}</p>
               <div className="extension-buttons">
+                {isPlugin &&
+                  row.is_installed === true &&
+                  row.is_enabled === true &&
+                  pluginMenus(row).map((menu) => (
+                    <Link
+                      key={menu.path}
+                      className="button secondary"
+                      to={`/plugins/${encodeURIComponent(String(row.code))}/${menu.path}`}
+                    >
+                      {String(menu.title ?? menu.path)}
+                    </Link>
+                  ))}
                 <button
                   className="button secondary"
                   onClick={() => configure(row)}
                 >
                   <Settings2 size={14} />
-                  配置
+                  {translate("配置")}
                 </button>
                 <button
                   className="button secondary"
                   onClick={() => setDetail(row)}
                 >
-                  详情
+                  {translate("详情")}
                 </button>
                 {isPlugin ? (
                   <>
@@ -243,9 +290,9 @@ export function ExtensionsPage({
                           row,
                           row.is_installed
                             ? row.is_enabled
-                              ? "停用插件"
-                              : "启用插件"
-                            : "安装插件",
+                              ? translate("停用插件")
+                              : translate("启用插件")
+                            : translate("安装插件"),
                           row.is_installed
                             ? row.is_enabled
                               ? "/plugin/disable"
@@ -256,38 +303,42 @@ export function ExtensionsPage({
                     >
                       {row.is_installed
                         ? row.is_enabled
-                          ? "停用"
-                          : "启用"
-                        : "安装"}
+                          ? translate("停用")
+                          : translate("启用")
+                        : translate("安装")}
                     </button>
                     {Boolean(row.need_upgrade) && (
                       <button
                         className="button secondary"
                         onClick={() =>
-                          choose(row, "升级插件", "/plugin/upgrade")
+                          choose(row, translate("升级插件"), "/plugin/upgrade")
                         }
                       >
-                        升级
+                        {translate("升级")}
                       </button>
                     )}
                     {Boolean(row.is_installed) && !row.is_protected && (
                       <button
                         className="button secondary danger-text"
                         onClick={() =>
-                          choose(row, "卸载插件", "/plugin/uninstall")
+                          choose(
+                            row,
+                            translate("卸载插件"),
+                            "/plugin/uninstall",
+                          )
                         }
                       >
-                        卸载
+                        {translate("卸载")}
                       </button>
                     )}
                     {Boolean(row.can_be_deleted) && !row.is_installed && (
                       <button
                         className="button secondary danger-text"
                         onClick={() =>
-                          choose(row, "删除插件", "/plugin/delete")
+                          choose(row, translate("删除插件"), "/plugin/delete")
                         }
                       >
-                        删除
+                        {translate("删除")}
                       </button>
                     )}
                   </>
@@ -296,17 +347,21 @@ export function ExtensionsPage({
                     {row.name !== response.active && (
                       <button
                         className="button secondary"
-                        onClick={() => choose(row, "切换主题", "/config/save")}
+                        onClick={() =>
+                          choose(row, translate("切换主题"), "/config/save")
+                        }
                       >
-                        使用主题
+                        {translate("使用主题")}
                       </button>
                     )}
                     {Boolean(row.can_delete) && (
                       <button
                         className="button secondary danger-text"
-                        onClick={() => choose(row, "删除主题", "/theme/delete")}
+                        onClick={() =>
+                          choose(row, translate("删除主题"), "/theme/delete")
+                        }
                       >
-                        删除
+                        {translate("删除")}
                       </button>
                     )}
                   </>
@@ -319,7 +374,7 @@ export function ExtensionsPage({
       {editing && (
         <Modal
           title={"配置 " + text(editing.row.name)}
-          description="保存前请核对配置内容。"
+          description={translate("保存前请核对配置内容。")}
           onClose={() => setEditing(null)}
           drawer
         >
@@ -333,8 +388,8 @@ export function ExtensionsPage({
           ) : (
             <div className="modal-body">
               <Empty
-                title="当前没有可配置项目"
-                description="这个扩展没有提供配置表单。"
+                title={translate("当前没有可配置项目")}
+                description={translate("这个扩展没有提供配置表单。")}
               />
             </div>
           )}
@@ -342,12 +397,14 @@ export function ExtensionsPage({
       )}
       {action && (
         <Modal
-          title={action.label}
-          description={`即将操作 ${text(action.row.name)}，可能影响正在使用的服务。`}
+          title={translate(action.label)}
+          description={translate("即将操作 {0}，可能影响正在使用的服务。", [
+            text(action.row.name),
+          ])}
           onClose={() => !busy && setAction(null)}
         >
           <div className="modal-body">
-            <p>请确认后继续。</p>
+            <p>{translate("请确认后继续。")}</p>
             {error && (
               <p className="error-text" role="alert">
                 {error}
@@ -360,22 +417,22 @@ export function ExtensionsPage({
               disabled={busy}
               onClick={() => setAction(null)}
             >
-              取消
+              {translate("取消")}
             </button>
             <button
               className="button primary"
               disabled={busy}
               onClick={execute}
             >
-              {busy ? "正在执行…" : "确认执行"}
+              {busy ? translate("正在执行…") : translate("确认执行")}
             </button>
           </div>
         </Modal>
       )}
       {upload && (
         <Modal
-          title={isPlugin ? "上传插件" : "上传主题"}
-          description="请选择可信来源的 ZIP 安装包。"
+          title={isPlugin ? translate("上传插件") : translate("上传主题")}
+          description={translate("请选择可信来源的 ZIP 安装包。")}
           onClose={() => !busy && setUpload(false)}
         >
           <div className="modal-body">
@@ -385,7 +442,7 @@ export function ExtensionsPage({
               <input
                 type="file"
                 accept=".zip"
-                aria-label="安装包文件"
+                aria-label={translate("安装包文件")}
                 onChange={(e) => setFile(e.target.files?.[0] ?? null)}
               />
             </label>
@@ -401,7 +458,7 @@ export function ExtensionsPage({
               disabled={busy}
               onClick={() => setUpload(false)}
             >
-              取消
+              {translate("取消")}
             </button>
             <button
               className="button primary"
@@ -413,7 +470,7 @@ export function ExtensionsPage({
               ) : (
                 <Upload size={15} />
               )}
-              确认上传
+              {translate("确认上传")}
             </button>
           </div>
         </Modal>
@@ -421,7 +478,7 @@ export function ExtensionsPage({
       {detail && (
         <Modal
           title={text(detail.name)}
-          description="扩展信息"
+          description={translate("扩展信息")}
           onClose={() => setDetail(null)}
           drawer
         >

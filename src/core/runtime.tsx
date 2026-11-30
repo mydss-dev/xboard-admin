@@ -1,3 +1,4 @@
+import { t as translate } from "./i18n.ts";
 import {
   createContext,
   useContext,
@@ -103,9 +104,11 @@ export function RuntimeProvider({ children }: { children: ReactNode }) {
       ),
     );
     const data = record(result.data);
-    if (!data.auth_data) throw new Error("登录响应缺少授权凭据");
+    if (!data.auth_data) throw new Error(translate("登录响应缺少授权凭据"));
     if (!data.is_admin)
-      throw new Error("这个账户没有管理员权限，请使用管理账户登录。");
+      throw new Error(
+        translate("这个账户没有管理员权限，请使用管理账户登录。"),
+      );
     query.clear();
     setSession({ mode: "live", token: String(data.auth_data), email });
   };
@@ -117,7 +120,7 @@ export function RuntimeProvider({ children }: { children: ReactNode }) {
     logout();
   };
   const demo = () => {
-    if (!defaults.demoEnabled) throw new Error("当前环境未开启演示");
+    if (!defaults.demoEnabled) throw new Error(translate("当前环境未开启演示"));
     query.clear();
     setSession({ mode: "demo", token: "demo", email: "admin@example.com" });
   };

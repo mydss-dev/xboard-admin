@@ -1,3 +1,4 @@
+import { t as translate } from "./core/i18n.ts";
 import {
   createContext,
   useContext,
@@ -50,14 +51,14 @@ export function Modal({
         >
           <div className="modal-heading">
             <div>
-              <Dialog.Title>{title}</Dialog.Title>
+              <Dialog.Title>{translate(title)}</Dialog.Title>
               <Dialog.Description className={description ? "" : "sr-only"}>
-                {description || "查看和管理当前数据"}
+                {translate(description || "查看和管理当前数据")}
               </Dialog.Description>
             </div>
             <Dialog.Close
               className="icon-button"
-              aria-label="关闭"
+              aria-label={translate("关闭")}
               disabled={busy}
             >
               <X size={19} />
@@ -95,7 +96,7 @@ export function UserBadge({ user }: { user: User }) {
         ]
       }
     >
-      {statusLabels[status]}
+      {translate(statusLabels[status])}
     </Badge>
   );
 }
@@ -134,7 +135,7 @@ export function Traffic({ used, total }: { used: number; total: number }) {
       <div
         className={`meter ${percent > 90 ? "warning" : ""}`}
         role="progressbar"
-        aria-label="已用流量"
+        aria-label={translate("已用流量")}
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
@@ -162,7 +163,7 @@ export function Stat({
   return (
     <article className="stat-card">
       <div className="stat-top">
-        <span>{label}</span>
+        <span>{translate(label)}</span>
         <span className={`stat-icon ${tone}`}>
           <Icon size={17} />
         </span>
@@ -181,8 +182,8 @@ export function Stat({
   );
 }
 export function Empty({
-  title = "没有找到匹配的结果",
-  description = "试试其他关键词，或调整筛选条件。",
+  title = translate("没有找到匹配的结果"),
+  description = translate("试试其他关键词，或调整筛选条件。"),
   action,
 }: {
   title?: string;
@@ -192,8 +193,8 @@ export function Empty({
   return (
     <div className="empty">
       <span className="empty-mark">⌕</span>
-      <h3>{title}</h3>
-      <p>{description}</p>
+      <h3>{translate(title)}</h3>
+      <p>{translate(description)}</p>
       {action}
     </div>
   );
@@ -204,7 +205,7 @@ export function Toast({ message }: { message: string }) {
       <span>
         <Check size={15} />
       </span>
-      {message}
+      {translate(message)}
     </div>
   );
 }
@@ -223,9 +224,9 @@ export function PageHeading({
   return (
     <div className="page-heading">
       <div>
-        <div className="eyebrow">{eyebrow}</div>
-        <h1>{title}</h1>
-        <p>{description}</p>
+        <div className="eyebrow">{translate(eyebrow)}</div>
+        <h1>{translate(title)}</h1>
+        <p>{translate(description)}</p>
       </div>
       <div className="heading-actions">{children}</div>
     </div>

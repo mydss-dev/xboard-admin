@@ -1,0 +1,1503 @@
+{
+  "WebSocket 地址": ["WebSocket URL", "URL WebSocket"],
+  "Webhook 地址": ["Webhook URL", "Полный URL"],
+  "一次性": ["One-time", "Единоразово"],
+  "三年付": ["3 Years", "Раз в 3 года"],
+  "上一页": ["Previous page", "Предыдущая страница"],
+  "上传主题": ["Upload Theme", "Загрузить тему"],
+  "上传插件": ["Upload Plugin", "Загрузить плагин"],
+  "下一页": ["Next page", "Следующая страница"],
+  "不重置": ["No Reset", "Без сброса"],
+  "两年付": ["2 Years", "Раз в 2 года"],
+  "主题": ["Subject", "Тема"],
+  "主题颜色": ["Theme Color", "Цвет темы"],
+  "今日收入": ["Today's Income", "Доход за сегодня"],
+  "优先级": ["Priority", "Приоритет"],
+  "优惠券管理": ["Coupon Management", "Купоны"],
+  "传输协议": ["Transport Protocol", "Transport Protocol"],
+  "佣金状态": ["Commission Status", "Статус комиссии"],
+  "佣金类型": ["Commission Type", "Тип комиссии"],
+  "使用限制": ["Usage Limits", "Ограничения"],
+  "保存排序": ["Save Sort", "Сохранить порядок"],
+  "倍率": ["Rate", "Множитель"],
+  "停止新用户注册": ["Stop New User Registration", "Отключить регистрацию"],
+  "兑换码": ["Redemption Code", "Код активации"],
+  "全部状态": ["All Status", "Все статусы"],
+  "公告管理": ["Notice Management", "Объявления"],
+  "关联节点": ["Associated Nodes", "Связанные узлы"],
+  "关闭": ["Close", "Закрыть"],
+  "关闭工单": ["Close Ticket", "Закрыть тикет"],
+  "关闭提现": ["Disable Withdrawals", "Отключить вывод средств"],
+  "内容": ["Content", "Содержимое"],
+  "分类": ["Category", "Категория"],
+  "分配订单": ["Assign Order", "Назначить заказ"],
+  "创建时间": ["Created At", "Дата создания"],
+  "删除": ["Delete", "Удалить"],
+  "删除主题": ["Delete Theme", "Удалить тему"],
+  "删除插件": ["Delete Plugin", "Удалить плагин"],
+  "到期时间": ["Expired At", "Истекает"],
+  "刷新": ["Refresh", "Обновить"],
+  "加密方式": ["Encryption Method", "Шифрование"],
+  "动作": ["Action", "Действие"],
+  "动作值": ["Action Value", "Значение действия"],
+  "匹配规则": ["Match Rules", "Правила совпадения"],
+  "升级": ["Upgrade", "Апгрейд (Переход)"],
+  "升级插件": ["Upgrade Plugin", "Обновить плагин"],
+  "半年付": ["Semi-annually", "Раз в полгода"],
+  "协议版本": ["Protocol Version", "Protocol Version"],
+  "卸载": ["Uninstall", "Удалить"],
+  "卸载插件": ["Uninstall Plugin", "Удалить плагин из системы"],
+  "发送测试邮件": ["Send Test Email", "Отправить тестовое письмо"],
+  "取消": ["Cancel", "Отмена"],
+  "取消订单": ["Cancel Order", "Отменить заказ"],
+  "可用": ["Available", "Доступные"],
+  "名称": ["Name", "Имя"],
+  "否": ["No", "Нет"],
+  "启用": ["Enable", "Включить"],
+  "启用服务器": ["Enable Server", "Включить сервер"],
+  "启用节点": ["Enable Nodes", "Включить узлы"],
+  "图标": ["Icon", "Иконка"],
+  "在线设备": ["Online Devices", "Устройства онлайн"],
+  "基本信息": ["Basic Information", "Основная информация"],
+  "基本设置": ["Settings", "Настройки"],
+  "处理中": ["Processing", "В процессе"],
+  "备注": ["Notes", "Заметки"],
+  "复制": ["Copy", "Копировать"],
+  "天": ["day", "day"],
+  "套餐名称": ["Plan Name", "Название"],
+  "套餐描述": ["Plan Description", "Описание тарифа"],
+  "套餐管理": ["Plan Management", "Тарифы"],
+  "季付": ["Quarterly", "Ежеквартально"],
+  "安全模式": ["Safe Mode", "Безопасный режим домена"],
+  "安全设置": ["Security Settings", "Безопасность"],
+  "安装": ["Install", "Установить"],
+  "密码": ["Password", "Password"],
+  "导出失败": ["Export failed", "Ошибка экспорта"],
+  "工单管理": ["Ticket Management", "Тикеты"],
+  "已使用兑换码": ["Used Redemption Codes", "Использовано кодов"],
+  "已关闭": ["Closed", "Закрыт"],
+  "已取消": ["Cancelled", "Отменен"],
+  "已启用": ["Enabled", "Включено"],
+  "已安装": ["Installed", "Установленные"],
+  "已完成": ["Completed", "Завершен"],
+  "已折抵": ["Discounted", "Скидка"],
+  "已用流量": ["Used Traffic", "Использовано"],
+  "已禁用": ["Disabled", "Отключено"],
+  "年付": ["Annually", "Ежегодно"],
+  "开始时间": ["Start Time", "Начало"],
+  "开通中": ["Processing", "В обработке"],
+  "当前主题": ["Current Theme", "Текущая тема"],
+  "待处理工单": ["Pending Tickets", "Открытых тикетов"],
+  "待支付": ["Pending", "Ожидание"],
+  "待确认": ["Pending", "Ожидание"],
+  "总流量": ["Total", "Всего"],
+  "恢复默认模板": ["Reset Template", "Сброс шаблона"],
+  "拥塞控制": ["Congestion Control", "Congestion Control"],
+  "按年重置": ["Yearly Reset", "Раз в год"],
+  "排序": ["Sort", "Сортировка"],
+  "描述": ["Description", "Описание"],
+  "提现方式": ["Withdrawal Methods", "Методы вывода"],
+  "插件": ["Plugin", "Plugin"],
+  "插件管理": ["Plugin Management", "Управление плагинами"],
+  "搜索": ["Search", "Поиск"],
+  "操作": ["Action", "Действие"],
+  "操作失败": ["Operation Failed", "Operation Failed"],
+  "支付配置": ["Payment Configuration", "Платежные методы"],
+  "支付金额": ["Payment Amount", "Сумма к оплате"],
+  "新购": ["New Purchase", "Новая покупка"],
+  "无效": ["Invalid", "Недействительна"],
+  "是": ["Yes", "Да"],
+  "显示": ["Show", "Показывать"],
+  "显示列": ["Columns", "Столбцы"],
+  "显示名称": ["Display Name", "Отображаемое название"],
+  "显示状态": ["Display Status", "Статус показа"],
+  "暂无记录": ["No records found", "Записей не найдено"],
+  "更新时间": ["Updated At", "Дата обновления"],
+  "最大使用次数": ["Maximum Uses", "Максимальное количество использований"],
+  "月付": ["Monthly", "Ежемесячно"],
+  "有效": ["Active", "Активна"],
+  "有效期": ["Validity Period", "Срок действия"],
+  "服务器": ["Server", "Сервер"],
+  "服务器名称": ["Server Name", "Имя сервера"],
+  "服务器管理": ["Server Management", "Управление серверами"],
+  "未安装": ["Not Installed", "Не установлено"],
+  "未运行": ["Not Running", "Не запущен"],
+  "权限组": ["Permission Groups", "Группы доступа"],
+  "权限组管理": ["Permission Groups", "Группы прав"],
+  "查看详情": ["View Details", "Подробнее"],
+  "标签": ["Tags", "Теги"],
+  "模板名称": ["Template Name", "Название шаблона"],
+  "正常": ["Normal", "Норма"],
+  "流量使用": ["Traffic Usage", "Трафик"],
+  "流量重置方式": ["Traffic Reset Method", "Способ сброса"],
+  "浅色": ["Light", "Светлая"],
+  "深色": ["Dark", "Темная"],
+  "清除筛选": ["Clear filters", "Очистить фильтры"],
+  "特殊配置": ["Special Configuration", "Специальная конфигурация"],
+  "状态": ["Status", "Статус"],
+  "生成数量": ["Generate Count", "Количество для генерации"],
+  "用户": ["User", "Пользователь"],
+  "用户数量": ["Users Count", "Пользователей"],
+  "用户管理": ["User Management", "Пользователи"],
+  "用户邮箱": ["User Email", "Email пользователя"],
+  "直连": ["Direct connection", "Напрямую"],
+  "知识库管理": ["Knowledge Base", "База знаний"],
+  "确认导出": ["Confirm Export", "Подтверждение экспорта"],
+  "站点名称": ["Site Name", "Название сайта"],
+  "站点描述": ["Site Description", "Описание сайта"],
+  "站点网址": ["Site URL", "URL сайта"],
+  "站点设置": ["Site Settings", "Настройки сайта"],
+  "端口": ["Port", "Порт"],
+  "筛选": ["Filter", "Filter"],
+  "简体中文": ["简体中文", "简体中文"],
+  "类型": ["Type", "Тип"],
+  "系统配置": ["System Configuration", "Конфигурация системы"],
+  "结束时间": ["End Time", "Конец"],
+  "统计时间范围": ["Statistics Time Range", "Временной диапазон"],
+  "续费": ["Renewal", "Продление"],
+  "编辑": ["Edit", "Редактировать"],
+  "自定义": ["Custom", "Custom"],
+  "至": ["to", "по"],
+  "节点": ["nodes", "узлов"],
+  "节点名称": ["Node Name", "Название узла"],
+  "节点数量": ["Nodes Count", "Узлов"],
+  "节点管理": ["Node Management", "Узлы"],
+  "节点配置": ["Server Configuration", "Конфигурация сервера"],
+  "订单号": ["Order No.", "№ Заказа"],
+  "订单状态": ["Order Status", "Статус заказа"],
+  "订单管理": ["Order Management", "Управление заказами"],
+  "订阅": ["Subscription", "Подписка"],
+  "订阅套餐": ["Subscription Plans", "Тарифные планы"],
+  "订阅模板": ["Subscribe Templates", "Шаблоны подписки"],
+  "订阅设置": ["Subscription Settings", "Настройки подписки"],
+  "订阅路径": ["Subscription Path", "Путь подписки"],
+  "设备限制": ["Device Limit", "Лимит устройств"],
+  "设备限制模式": ["Device Limit Mode", "Режим лимита устройств"],
+  "语言": ["Language", "Язык"],
+  "账户状态": ["Account Status", "Статус аккаунта"],
+  "货币单位": ["Currency Unit", "Код валюты"],
+  "货币符号": ["Currency Symbol", "Символ валюты"],
+  "跟随系统": ["System", "Системная"],
+  "路由管理": ["Route Management", "Маршруты"],
+  "连接端口": ["Connection Port", "Порт подключения"],
+  "通知地址": ["Notify URL", "URL уведомления"],
+  "通知域名": ["Notify Domain", "Домен уведомлений"],
+  "邀请人": ["Inviter", "Пригласитель"],
+  "邀请人邮箱": ["Inviter Email", "Email пригласителя"],
+  "邮件模板": ["Email Templates", "Шаблоны писем"],
+  "邮件设置": ["Email Settings", "Настройки почты"],
+  "邮箱": ["Email", "Email"],
+  "配置": ["Configuration", "Конфигурация"],
+  "重置包": ["Reset Traffic", "Сброс трафика"],
+  "重置时间": ["Reset Time", "Время сброса"],
+  "重置流量": ["Reset Traffic", "Сброс трафика"],
+  "重试": ["Retry", "Повтор"],
+  "长期有效": ["Permanent", "Бессрочно"],
+  "预览": ["Preview", "Предпросмотр"],
+  "验证码类型": ["Captcha Type", "Тип капчи"],
+  " 下载地址": [" Download URL", " URL загрузки"],
+  " 模板": [" Template", " Шаблон"],
+  " 版本": [" Version", " Версия"],
+  "IP 列表": ["IP List", "Список IP"],
+  "Litchi Admin · 更清晰，更从容。": [
+    "Litchi Admin · Clearer, calmer.",
+    "Litchi Admin · Яснее и спокойнее."
+  ],
+  "Logo 地址": ["Logo URL", "URL логотипа"],
+  "SMTP 主机": ["SMTP Host", "SMTP-хост"],
+  "SMTP 密码": ["SMTP Password", "Пароль SMTP"],
+  "SMTP 用户名": ["SMTP Username", "Имя пользователя SMTP"],
+  "SMTP 端口": ["SMTP Port", "Порт SMTP"],
+  "TA 的订单": ["Their Orders", "Их заказы"],
+  "TLS 服务器名称": ["TLS Server Name", "Имя сервера TLS"],
+  "TLS 模式": ["TLS Mode", "Режим TLS"],
+  "Telegram Webhook 已注册": [
+    "Telegram Webhook Registered",
+    "Вебхук Telegram зарегистрирован"
+  ],
+  "Turnstile 密钥": ["Turnstile Secret Key", "Секретный ключ Turnstile"],
+  "Turnstile 站点密钥": ["Turnstile Site Key", "Ключ сайта Turnstile"],
+  "UDP 中继模式": ["UDP Relay Mode", "Режим ретрансляции UDP"],
+  "Webhook 注册结果": [
+    "Webhook Registration Result",
+    "Результат регистрации вебхука"
+  ],
+  "reCAPTCHA v3 密钥": [
+    "reCAPTCHA v3 Secret Key",
+    "Секретный ключ reCAPTCHA v3"
+  ],
+  "reCAPTCHA v3 站点密钥": ["reCAPTCHA v3 Site Key", "Ключ сайта reCAPTCHA v3"],
+  "reCAPTCHA v3 阈值": ["reCAPTCHA v3 Threshold", "Порог reCAPTCHA v3"],
+  "reCAPTCHA 密钥": ["reCAPTCHA Secret Key", "Секретный ключ reCAPTCHA"],
+  "reCAPTCHA 站点密钥": ["reCAPTCHA Site Key", "Ключ сайта reCAPTCHA"],
+  "· 已选择": ["· Selected", "· Выбрано"],
+  "一级佣金比例": ["Tier 1 Commission Rate", "Ставка комиссии 1-го уровня"],
+  "三级佣金比例": ["Tier 3 Commission Rate", "Ставка комиссии 3-го уровня"],
+  "上传失败": ["Upload failed", "Ошибка загрузки"],
+  "上传安装包": ["Upload Package", "Загрузить пакет"],
+  "上传带宽（Mbps）": [
+    "Upload Bandwidth (Mbps)",
+    "Исходящая пропускная способность (Mbps)"
+  ],
+  "上报间隔（秒）": ["Report Interval (s)", "Интервал отчётов (с)"],
+  "上移": ["Move Up", "Вверх"],
+  "下移": ["Move Down", "Вниз"],
+  "下载带宽（Mbps）": [
+    "Download Bandwidth (Mbps)",
+    "Входящая пропускная способность (Mbps)"
+  ],
+  "与现有后台 secure_path 一致，不包含 /api/v2。": [
+    "Must match the existing backend secure_path, excluding /api/v2.",
+    "Должен совпадать с текущим secure_path бэкенда, без /api/v2."
+  ],
+  "专享折扣（%）": ["Exclusive Discount (%)", "Эксклюзивная скидка (%)"],
+  "中": ["Medium", "Средний"],
+  "中维护。": [".", "."],
+  "主导航": ["Main Navigation", "Основная навигация"],
+  "主题包不能超过 10 MB": [
+    "Theme package cannot exceed 10 MB",
+    "Пакет темы не должен превышать 10 MB"
+  ],
+  "主题外观": ["Theme Appearance", "Внешний вид темы"],
+  "主题管理": ["Theme Management", "Управление темами"],
+  "主题配色": ["Theme Color", "Цветовая схема"],
+  "了解收入、用户和节点状态，把精力留给重要的事。": [
+    "Track revenue, users, and node status so you can focus on what matters.",
+    "Контролируйте доход, пользователей и состояние узлов, сосредоточившись на главном."
+  ],
+  "二级佣金比例": ["Tier 2 Commission Rate", "Ставка комиссии 2-го уровня"],
+  "仅发送给当前选择的用户。": [
+    "Send only to currently selected users.",
+    "Отправить только выбранным пользователям."
+  ],
+  "仅显示前 1000 项，请缩小数据范围后配置。": [
+    "Only the first 1000 items are shown. Narrow the data range before configuring.",
+    "Показаны только первые 1000 элементов. Сузьте диапазон данных перед настройкой."
+  ],
+  "仅管理账户可访问": [
+    "Accessible to admin accounts only",
+    "Доступно только администраторам"
+  ],
+  "仅首次购买返利": [
+    "First Purchase Commission Only",
+    "Комиссия только с первой покупки"
+  ],
+  "今日流量": ["Today's Traffic", "Трафик за сегодня"],
+  "从用户订阅到节点运行，": [
+    "From user subscriptions to node operations,",
+    "От подписок пользователей до работы узлов —"
+  ],
+  "代理": ["Proxy", "Прокси"],
+  "价格（元）": ["Price (CNY)", "Цена (CNY)"],
+  "优惠码": ["Coupon Code", "Промокод"],
+  "优惠类型": ["Discount Type", "Тип скидки"],
+  "传统模式": ["Legacy Mode", "Классический режим"],
+  "传输方式": ["Transport", "Транспорт"],
+  "低": ["Low", "Низкий"],
+  "余额与返利": ["Balance & Rebates", "Баланс и вознаграждения"],
+  "余额从高到低": ["Balance: High to Low", "Баланс: по убыванию"],
+  "余额（元）": ["Balance (CNY)", "Баланс (CNY)"],
+  "佣金余额（元）": ["Commission Balance (CNY)", "Баланс комиссии (CNY)"],
+  "佣金记录": ["Commission Records", "Записи комиссий"],
+  "使用上移、下移调整顺序，完成后统一保存。": [
+    "Use Move Up and Move Down to adjust the order, then save all at once.",
+    "Используйте кнопки «Вверх» и «Вниз» для изменения порядка, затем сохраните."
+  ],
+  "使用上限": ["Usage Limit", "Лимит использований"],
+  "使用中": ["Active", "Активна"],
+  "使用主题": ["Use Theme", "Применить тему"],
+  "使用具有管理员权限的账户继续": [
+    "Continue with an account that has administrator privileges",
+    "Продолжите с учётной записью администратора"
+  ],
+  "使用后端已保存的机器人与站点配置，请先保存更改。": [
+    "Uses the bot and site settings saved on the backend. Please save your changes first.",
+    "Используются настройки бота и сайта, сохранённые на бэкенде. Сначала сохраните изменения."
+  ],
+  "使用次数": ["Usage Count", "Количество использований"],
+  "使用真实业务数据": [
+    "Use Real Business Data",
+    "Использовать реальные данные"
+  ],
+  "侧栏风格": ["Sidebar Style", "Стиль боковой панели"],
+  "保存会保留未修改的高级参数。协议切换后请核对全部配置。": [
+    "Saving preserves unmodified advanced parameters. Please verify all settings after switching protocols.",
+    "При сохранении неизменённые расширенные параметры сохраняются. Проверьте все настройки после смены протокола."
+  ],
+  "保存前请核对配置内容。": [
+    "Please review the configuration before saving.",
+    "Проверьте конфигурацию перед сохранением."
+  ],
+  "保存后部分字段未匹配，请重新读取并核对。": [
+    "Some fields did not match after saving. Please reload and verify.",
+    "Некоторые поля не совпали после сохранения. Перезагрузите и проверьте."
+  ],
+  "保存失败": ["Save failed", "Ошибка сохранения"],
+  "保存更改": ["Save Changes", "Сохранить изменения"],
+  "保存请求已成功，读取确认失败，请刷新核对。": [
+    "Save request succeeded, but verification read failed. Please refresh to confirm.",
+    "Запрос на сохранение выполнен, но проверочное чтение не удалось. Обновите страницу для проверки."
+  ],
+  "保存连接": ["Save Connection", "Сохранить подключение"],
+  "保持原邀请关系，清空将解除关联": [
+    "Preserves the existing inviter relationship; clearing removes the link",
+    "Сохраняет текущего пригласившего; очистка удалит привязку"
+  ],
+  "保留当前协议的全部设置，可在结构化配置与原文间切换。": [
+    "Preserves all settings of the current protocol; switch between structured config and raw text.",
+    "Сохраняет все настройки текущего протокола; можно переключаться между структурированной формой и исходным текстом."
+  ],
+  "停用": ["Disable", "Отключить"],
+  "停用插件": ["Disable Plugin", "Отключить плагин"],
+  "允许切换套餐": ["Allow Plan Switching", "Разрешить смену тарифа"],
+  "允许折抵剩余价值": ["Allow Prorated Credit", "Разрешить зачёт остатка"],
+  "允许新购": ["Allow New Purchases", "Разрешить новые покупки"],
+  "允许续费": ["Allow Renewals", "Разрешить продление"],
+  "先体验演示工作台": [
+    "Try Demo Workspace First",
+    "Сначала попробовать демо-режим"
+  ],
+  "兑换时间": ["Redeemed At", "Время активации"],
+  "兑换次数": ["Redemption Count", "Количество активаций"],
+  "兑换码前缀": ["Code Prefix", "Префикс кода"],
+  "兑换码数": ["Code Count", "Количество кодов"],
+  "全部": ["All", "Все"],
+  "全部协议": ["All Protocols", "Все протоколы"],
+  "全部用户": ["All Users", "Все пользователи"],
+  "公告标题": ["Announcement Title", "Заголовок объявления"],
+  "公开服务器名称": ["Public Server Name", "Публичное имя сервера"],
+  "共": ["Total", "Всего"],
+  "关联服务器": ["Associated Servers", "Связанные серверы"],
+  "关闭导航": ["Close Navigation", "Закрыть навигацию"],
+  "分时倍率规则": [
+    "Time-Based Multiplier Rules",
+    "Правила множителя по времени"
+  ],
+  "分组管理站点配置，明确核对后保存。": [
+    "Manage site settings by group; verify carefully before saving.",
+    "Управляйте настройками сайта по группам; тщательно проверяйте перед сохранением."
+  ],
+  "切换主题": ["Switch Theme", "Сменить тему"],
+  "切换启用状态": ["Toggle Enabled Status", "Переключить статус активности"],
+  "切换显示状态": ["Toggle Visibility Status", "Переключить видимость"],
+  "切换浅色模式": ["Switch to Light Mode", "Переключить на светлую тему"],
+  "切换深色模式": ["Switch to Dark Mode", "Переключить на тёмную тему"],
+  "列表响应格式不符合约定，请检查后端版本。": [
+    "List response format does not match the contract. Please check the backend version.",
+    "Формат ответа списка не соответствует контракту. Проверьте версию бэкенда."
+  ],
+  "创建后下载账号 CSV": [
+    "Download account CSV after creation",
+    "Скачать CSV аккаунтов после создания"
+  ],
+  "初始密码": ["Initial Password", "Начальный пароль"],
+  "删除记录": ["Delete Record", "Удалить запись"],
+  "刷新列表": ["Refresh List", "Обновить список"],
+  "刷新概况": ["Refresh Overview", "Обновить сводку"],
+  "动态模式": ["Dynamic Mode", "Динамический режим"],
+  "升序": ["Ascending", "По возрастанию"],
+  "协议": ["Protocol", "Протокол"],
+  "协议与高级配置": [
+    "Protocol & Advanced Settings",
+    "Протокол и расширенные настройки"
+  ],
+  "协议配置": ["Protocol Settings", "Настройки протокола"],
+  "发件人邮箱": ["Sender Email", "Email отправителя"],
+  "发布站点通知和用户提示。": [
+    "Publish site announcements and user notices.",
+    "Публикация объявлений сайта и уведомлений для пользователей."
+  ],
+  "发送通知邮件": ["Send Notification Email", "Отправить уведомление по Email"],
+  "取消选择": ["Clear Selection", "Снять выделение"],
+  "可售容量": ["Available Capacity", "Доступная ёмкость"],
+  "同 IP 注册上限": [
+    "Registrations per IP Limit",
+    "Лимит регистраций с одного IP"
+  ],
+  "同域部署通常为 /；本地开发通过代理连接。": [
+    "Usually / for same-origin deployment; connected via proxy in local development.",
+    "Обычно / при развёртывании на одном домене; при локальной разработке подключается через прокси."
+  ],
+  "同步更新已有用户": [
+    "Sync updates to existing users",
+    "Синхронизировать обновления с текущими пользователями"
+  ],
+  "后台连接": ["Backend Connection", "Подключение к бэкенду"],
+  "后台连接设置": [
+    "Backend Connection Settings",
+    "Настройки подключения к бэкенду"
+  ],
+  "后端未返回 CSV 文件": [
+    "Backend did not return a CSV file",
+    "Бэкенд не вернул CSV-файл"
+  ],
+  "向服务端显示协议信息": [
+    "Show Protocol Info to Server",
+    "Показывать информацию о протоколе серверу"
+  ],
+  "向服务端显示账户信息": [
+    "Show Account Info to Server",
+    "Показывать информацию об аккаунте серверу"
+  ],
+  "启用 Telegram 机器人": ["Enable Telegram Bot", "Включить Telegram-бота"],
+  "启用兑换码": ["Enable Code", "Включить код"],
+  "启用分时倍率": [
+    "Enable Time-Based Multiplier",
+    "Включить множитель по времени"
+  ],
+  "启用插件": ["Enable Plugin", "Включить плагин"],
+  "启用状态": ["Enabled Status", "Статус активности"],
+  "启用账户": ["Enable Account", "Включить аккаунт"],
+  "员工权限": ["Staff Permissions", "Права сотрудника"],
+  "周期价格": ["Billing Cycle Prices", "Цены по периодам"],
+  "回复内容": ["Reply Content", "Текст ответа"],
+  "回复工单": ["Reply to Ticket", "Ответить на тикет"],
+  "回调地址": ["Callback URL", "URL обратного вызова"],
+  "固定手续费（分）": ["Fixed Fee (cents)", "Фиксированная комиссия (центы)"],
+  "图标地址": ["Icon URL", "URL иконки"],
+  "图片 URL": ["Image URL", "URL изображения"],
+  "在一个工作台里掌握全局。": [
+    "control everything in one workspace.",
+    "управляйте всем в едином рабочем пространстве."
+  ],
+  "在用户端显示": ["Visible to Users", "Отображать пользователям"],
+  "在线状态": ["Online Status", "Статус онлайн"],
+  "在线节点": ["Online Nodes", "Узлы онлайн"],
+  "基本资料": ["Basic Information", "Основная информация"],
+  "基础设施": ["Infrastructure", "Инфраструктура"],
+  "填写接口来源与原管理端使用的管理路径。": [
+    "Enter the API origin and the admin path used by the legacy panel.",
+    "Укажите источник API и путь управления, используемый в прежней панели."
+  ],
+  "复制节点": ["Duplicate Node", "Дублировать узел"],
+  "外观模式": ["Appearance Mode", "Режим оформления"],
+  "失败任务": ["Failed Jobs", "Неудачные задачи"],
+  "奖励配置": ["Reward Configuration", "Настройка вознаграждений"],
+  "套餐 ID": ["Plan ID", "ID тарифа"],
+  "套餐切换、流量重置与订阅展示规则。": [
+    "Plan switching, traffic reset, and subscription display rules.",
+    "Правила смены тарифа, сброса трафика и отображения подписки."
+  ],
+  "套餐变更事件 ID": ["Plan Change Event ID", "ID события смены тарифа"],
+  "套餐权益": ["Plan Benefits", "Параметры тарифа"],
+  "字段路径无效": ["Invalid field path", "Недопустимый путь поля"],
+  "安装包已上传": ["Package uploaded", "Пакет загружен"],
+  "安装包文件": ["Installation Package", "Установочный пакет"],
+  "安装插件": ["Install Plugin", "Установить плагин"],
+  "官方群组链接": ["Official Group Link", "Ссылка на официальную группу"],
+  "客户端下载": ["Client Downloads", "Загрузки клиентов"],
+  "密码盐": ["Password Salt", "Соль пароля"],
+  "密码算法": ["Password Algorithm", "Алгоритм хеширования пароля"],
+  "密码错误上限": [
+    "Max Failed Password Attempts",
+    "Макс. число неверных попыток входа"
+  ],
+  "密码错误锁定时长（分钟）": [
+    "Password Lockout Duration (min)",
+    "Длительность блокировки при ошибке пароля (мин)"
+  ],
+  "对用户显示": ["Show to Users", "Показывать пользователям"],
+  "导出同批次兑换码": ["Export Batch Codes", "Экспортировать коды партии"],
+  "导出响应格式错误": [
+    "Invalid export response format",
+    "Неверный формат ответа при экспорте"
+  ],
+  "导出当前页": ["Export Current Page", "Экспортировать текущую страницу"],
+  "导出所选": ["Export Selected", "Экспортировать выбранное"],
+  "导出文件已下载": ["Export file downloaded", "Файл экспорта скачан"],
+  "导出用户": ["Export Users", "Экспортировать пользователей"],
+  "导出范围": ["Export Scope", "Область экспорта"],
+  "导出范围无效": ["Invalid export scope", "Недопустимая область экспорта"],
+  "将使用后端已保存的配置注册回调和机器人命令，请确认后继续。": [
+    "Webhook and bot commands will be registered using the settings saved on the backend. Confirm to continue.",
+    "Вебхук и команды бота будут зарегистрированы с использованием настроек, сохранённых на бэкенде. Подтвердите для продолжения."
+  ],
+  "将同步已有用户的权限组、流量配额、限速和设备限制。请核对后勾选。": [
+    "Will sync permission group, traffic quota, speed limit, and device limit to existing users. Please verify before checking.",
+    "Будут синхронизированы группа прав, квота трафика, ограничение скорости и лимит устройств для текущих пользователей. Проверьте перед выбором."
+  ],
+  "工作台偏好": ["Workspace Preferences", "Настройки рабочего пространства"],
+  "工作总览": ["Dashboard", "Обзор"],
+  "工作空间": ["Workspace", "Рабочее пространство"],
+  "工单需等待管理员回复": [
+    "Tickets awaiting administrator reply",
+    "Тикеты, ожидающие ответа администратора"
+  ],
+  "已保存，正在刷新记录": [
+    "Saved, refreshing records",
+    "Сохранено, обновление записей"
+  ],
+  "已发行兑换码": ["Issued Codes", "Выпущенные коды"],
+  "已完成回调注册。完整地址中的访问令牌不予展示。": [
+    "Webhook registered. The access token in the full URL is hidden.",
+    "Регистрация вебхука завершена. Токен доступа в полном URL скрыт."
+  ],
+  "已支付收入趋势": ["Paid Revenue Trend", "Динамика оплаченной выручки"],
+  "已支付订单收入": ["Paid Order Revenue", "Выручка по оплаченным заказам"],
+  "已支付订单，按后台统计口径": [
+    "Paid orders per backend reporting rules",
+    "Оплаченные заказы согласно правилам расчёта бэкенда"
+  ],
+  "已用上传": ["Used Upload", "Использовано (исх.)"],
+  "已用上传（GB）": ["Used Upload (GB)", "Использовано исходящего (GB)"],
+  "已用下载": ["Used Download", "Использовано (вх.)"],
+  "已用下载（GB）": ["Used Download (GB)", "Использовано входящего (GB)"],
+  "已用流量从高到低": [
+    "Used Traffic: High to Low",
+    "Использованный трафик: по убыванию"
+  ],
+  "已连接": ["Connected", "Подключено"],
+  "已连接后台": ["Connected Backend", "Подключённый бэкенд"],
+  "已选择": ["Selected", "Выбрано"],
+  "已配置模板总数": ["Configured Templates", "Настроено шаблонов"],
+  "开启 WebSocket 通信": [
+    "Enable WebSocket Communication",
+    "Включить связь по WebSocket"
+  ],
+  "开启分销": ["Enable Affiliate Program", "Включить партнёрскую программу"],
+  "开启提醒邮件": ["Enable Reminder Emails", "Включить напоминания по Email"],
+  "开启邮箱白名单": ["Enable Email Whitelist", "Включить белый список Email"],
+  "开启验证码": ["Enable Captcha", "Включить капчу"],
+  "弹窗公告": ["Popup Announcement", "Всплывающее объявление"],
+  "强制 HTTPS": ["Force HTTPS", "Принудительный HTTPS"],
+  "强制邀请码注册": [
+    "Require Invite Code to Register",
+    "Обязательный инвайт-код при регистрации"
+  ],
+  "当前后台记录": ["Current Backend Records", "Текущие записи бэкенда"],
+  "当前日期范围内没有统计记录。": [
+    "No statistical records in the selected date range.",
+    "Нет статистических записей за выбранный период."
+  ],
+  "当前时间范围暂无上报用量": [
+    "No usage reported in the current time range",
+    "Нет данных об использовании за выбранный период"
+  ],
+  "当前时间范围暂无兑换": [
+    "No redemptions in the current time range",
+    "Нет активаций за выбранный период"
+  ],
+  "当前标签页的登录凭据将被清除。": [
+    "Login credentials for the current tab will be cleared.",
+    "Учётные данные входа для текущей вкладки будут очищены."
+  ],
+  "当前模块不支持这项操作": [
+    "This module does not support this operation",
+    "Текущий модуль не поддерживает эту операцию"
+  ],
+  "当前没有可配置项目": [
+    "No configurable items available",
+    "Нет доступных для настройки параметров"
+  ],
+  "当前环境未开启演示": [
+    "Demo mode is not enabled in this environment",
+    "Демо-режим не включён в этой среде"
+  ],
+  "当前筛选结果（全部页）": [
+    "Current Filter Results (All Pages)",
+    "Текущие результаты фильтрации (все страницы)"
+  ],
+  "当前账户没有管理权限。": [
+    "The current account does not have administrator privileges.",
+    "Текущая учётная запись не имеет прав администратора."
+  ],
+  "当前还没有记录。": ["No records yet.", "Записей пока нет."],
+  "当前页": ["Current Page", "Текущая страница"],
+  "待处理": ["Pending", "Ожидает"],
+  "待处理事项，集中查看": [
+    "Pending items in one place",
+    "Ожидающие задачи в одном месте"
+  ],
+  "待确认佣金": ["Pending Commission", "Ожидающая комиссия"],
+  "循环佣金": ["Recurring Commission", "Повторяющаяся комиссия"],
+  "快速查找": ["Quick Search", "Быстрый поиск"],
+  "总流量（GB）": ["Total Traffic (GB)", "Общий трафик (GB)"],
+  "截止时间": ["Expiration Time", "Срок действия"],
+  "所有操作仅影响演示数据": [
+    "All operations affect demo data only",
+    "Все действия затрагивают только демо-данные"
+  ],
+  "所选": ["Selected", "Выбранные"],
+  "所选用户（": ["Selected Users (", "Выбранные пользователи ("],
+  "手续费（%）": ["Fee Rate (%)", "Комиссия (%)"],
+  "打开导航": ["Open Navigation", "Открыть навигацию"],
+  "扩展信息": ["Extended Information", "Дополнительная информация"],
+  "批量修改": ["Batch Edit", "Массовое изменение"],
+  "批量修改节点": ["Batch Edit Nodes", "Массовое изменение узлов"],
+  "批量删除": ["Batch Delete", "Массовое удаление"],
+  "批量删除节点": ["Batch Delete Nodes", "Массовое удаление узлов"],
+  "批量重置流量": ["Batch Reset Traffic", "Массовый сброс трафика"],
+  "批量重置节点流量": [
+    "Batch Reset Node Traffic",
+    "Массовый сброс трафика узлов"
+  ],
+  "折抵订单": ["Prorated Orders", "Зачтённые заказы"],
+  "拉取间隔（秒）": ["Pull Interval (s)", "Интервал опроса (с)"],
+  "拦截": ["Block", "Блокировать"],
+  "指定密钥": ["Specific Key", "Заданный ключ"],
+  "按后台自然月统计": [
+    "Calculated by backend calendar month",
+    "Расчёт по календарному месяцу бэкенда"
+  ],
+  "按模板统计": ["By Template", "По шаблонам"],
+  "按节点或用户查看指定时间范围内的用量排行。": [
+    "View usage rankings by node or user within a specified time range.",
+    "Просмотр рейтинга потребления по узлам или пользователям за выбранный период."
+  ],
+  "按订单日期": ["By Order Date", "По дате заказа"],
+  "排序字段": ["Sort Field", "Поле сортировки"],
+  "排序已保存": ["Order saved", "Порядок сохранён"],
+  "排行类型": ["Ranking Type", "Тип рейтинга"],
+  "排除列表": ["Exclusion List", "Список исключений"],
+  "接口地址无效": ["Invalid API URL", "Недопустимый URL API"],
+  "接口来源": ["API Origin", "Источник API"],
+  "接口来源：": ["API Origin: ", "Источник API: "],
+  "接口路径无效": ["Invalid API path", "Недопустимый путь API"],
+  "接口返回了非 JSON 内容，请检查后端地址和代理配置。": [
+    "The API returned non-JSON content. Please check the backend URL and proxy settings.",
+    "API вернул ответ не в формате JSON. Проверьте адрес бэкенда и настройки прокси."
+  ],
+  "插件业务管理": [
+    "Plugin Business Management",
+    "Управление функциями плагина"
+  ],
+  "插件参数": ["Plugin Parameters", "Параметры плагина"],
+  "插件接口路径无效": [
+    "Invalid plugin API path",
+    "Недопустимый путь API плагина"
+  ],
+  "插件未声明此页面。": [
+    "The plugin did not declare this page.",
+    "Плагин не объявил эту страницу."
+  ],
+  "插件未安装或未启用。": [
+    "The plugin is not installed or enabled.",
+    "Плагин не установлен или не включён."
+  ],
+  "插件未提供列表字段": [
+    "The plugin did not provide list fields",
+    "Плагин не предоставил поля списка"
+  ],
+  "插件菜单路径无效": [
+    "Invalid plugin menu path",
+    "Недопустимый путь меню плагина"
+  ],
+  "插件记录标识无效": [
+    "Invalid plugin record identifier",
+    "Недопустимый идентификатор записи плагина"
+  ],
+  "搜索功能名称，或按邮箱查找用户。": [
+    "Search feature names, or find users by email.",
+    "Поиск по названию функции или по email пользователя."
+  ],
+  "搜索用户邮箱或 ID…": [
+    "Search user email or ID…",
+    "Поиск по email или ID пользователя…"
+  ],
+  "搜索用户：": ["Search user: ", "Поиск пользователя: "],
+  "搜索页面与用户…": [
+    "Search pages and users…",
+    "Поиск страниц и пользователей…"
+  ],
+  "搜索页面或用户": [
+    "Search pages or users",
+    "Поиск страниц или пользователей"
+  ],
+  "搜索页面或输入用户邮箱…": [
+    "Search pages or enter user email…",
+    "Поиск страниц или ввод email пользователя…"
+  ],
+  "操作已完成": ["Operation completed", "Операция выполнена"],
+  "操作已提交，列表刷新失败，请重新读取核对。": [
+    "Operation submitted, but list refresh failed. Please reload to verify.",
+    "Операция отправлена, но не удалось обновить список. Перезагрузите для проверки."
+  ],
+  "操作日志": ["Audit Logs", "Журнал операций"],
+  "操作时间": ["Operation Time", "Время операции"],
+  "操作账户": ["Operator Account", "Учётная запись оператора"],
+  "操作路径": ["Request Path", "Путь операции"],
+  "支付网关": ["Payment Gateway", "Платёжный шлюз"],
+  "支付网关参数": ["Payment Gateway Parameters", "Параметры платёжного шлюза"],
+  "支付金额（元）": ["Payment Amount (CNY)", "Сумма платежа (CNY)"],
+  "支付金额（分）": ["Payment Amount (cents)", "Сумма платежа (центы)"],
+  "支持 HTML 正文": ["Supports HTML body", "Поддерживается HTML-разметка"],
+  "支持单端口或端口范围": [
+    "Supports single port or port range",
+    "Поддерживается один порт или диапазон портов"
+  ],
+  "收件邮箱": ["Recipient Email", "Email получателя"],
+  "收入趋势": ["Revenue Trend", "Динамика выручки"],
+  "文章标题": ["Article Title", "Заголовок статьи"],
+  "新密码": ["New Password", "Новый пароль"],
+  "新建": ["Create", "Создать"],
+  "新购订单事件 ID": [
+    "New Purchase Order Event ID",
+    "ID события нового заказа"
+  ],
+  "无法读取详情": [
+    "Unable to load details",
+    "Не удалось загрузить подробности"
+  ],
+  "日常管理，": ["Daily operations,", "Ежедневное управление,"],
+  "显示与启用": ["Visibility & Status", "Отображение и активность"],
+  "显示公告": ["Show Announcement", "Показывать объявление"],
+  "显示密码": ["Show Password", "Показать пароль"],
+  "显示文章": ["Show Article", "Показывать статью"],
+  "暂无主题": ["No themes available", "Тем пока нет"],
+  "暂无匹配记录": [
+    "No matching records found",
+    "Подходящих записей не найдено"
+  ],
+  "暂无可选项目": ["No options available", "Нет доступных вариантов"],
+  "暂无插件": ["No plugins available", "Плагинов пока нет"],
+  "暂无收入记录": ["No revenue records yet", "Записей о выручке пока нет"],
+  "暂无模板使用记录": [
+    "No template usage records yet",
+    "Записей об использовании шаблонов пока нет"
+  ],
+  "更改连接": ["Change Connection", "Изменить подключение"],
+  "更新佣金状态": ["Update Commission Status", "Обновить статус комиссии"],
+  "最低提现金额": ["Minimum Withdrawal Amount", "Минимальная сумма вывода"],
+  "最新注册": ["Newest Registrations", "Недавние регистрации"],
+  "最近 30 天": ["Last 30 Days", "Последние 30 дней"],
+  "最近 7 天": ["Last 7 Days", "Последние 7 дней"],
+  "最近 90 天": ["Last 90 Days", "Последние 90 дней"],
+  "最近在线": ["Last Seen", "Был в сети"],
+  "最近登录": ["Last Login", "Последний вход"],
+  "最近登录 IP": ["Last Login IP", "IP последнего входа"],
+  "有效小时数": ["Valid Hours", "Срок действия (часы)"],
+  "服务器名称（SNI）": ["Server Name (SNI)", "Имя сервера (SNI)"],
+  "服务端监听端口": ["Server Listen Port", "Порт прослушивания сервера"],
+  "服务端通信令牌": ["Server Communication Token", "Токен связи сервера"],
+  "本月收入": ["Monthly Revenue", "Выручка за месяц"],
+  "本月新增用户": ["New Users This Month", "Новых пользователей за месяц"],
+  "本月流量": ["Monthly Traffic", "Трафик за месяц"],
+  "本月累计收入": [
+    "Cumulative Monthly Revenue",
+    "Накопленная выручка за месяц"
+  ],
+  "本月节点上报流量合计": [
+    "Total node traffic reported this month",
+    "Суммарный трафик, переданный узлами за этот месяц"
+  ],
+  "机器人 Token": ["Bot Token", "Токен бота"],
+  "机器人、通知和用户群组配置。": [
+    "Bot, notification, and user group settings.",
+    "Настройки бота, уведомлений и групп пользователей."
+  ],
+  "权限组 ID": ["Permission Group ID", "ID группы прав"],
+  "权限组名称": ["Permission Group Name", "Название группы прав"],
+  "条": ["items", "зап."],
+  "条待处理": ["pending", "ожидает"],
+  "来源 IP": ["Source IP", "Исходный IP"],
+  "来自已连接的管理后台": [
+    "From the connected admin backend",
+    "Из подключённой панели управления"
+  ],
+  "查看关联节点": ["View Associated Nodes", "Просмотр связанных узлов"],
+  "查看后台操作审计记录。": [
+    "View backend operation audit logs.",
+    "Просмотр журнала аудита действий в панели управления."
+  ],
+  "查看和管理当前数据": [
+    "View and manage current data",
+    "Просмотр и управление текущими данными"
+  ],
+  "查看安装命令": ["View Install Command", "Команда установки"],
+  "查看当前记录及关联信息": [
+    "View current record and related details",
+    "Просмотр текущей записи и связанной информации"
+  ],
+  "查看服务器令牌": ["View Server Token", "Показать токен сервера"],
+  "查看流量记录": ["View Traffic Logs", "Журнал трафика"],
+  "查看礼品卡发行、兑换和使用情况。": [
+    "View gift card issuance, redemption, and usage.",
+    "Просмотр выпуска, активации и использования подарочных карт."
+  ],
+  "查看订阅订单、支付和佣金状态。": [
+    "View subscription orders, payments, and commission status.",
+    "Просмотр заказов на подписку, платежей и статусов комиссий."
+  ],
+  "查看负载历史": ["View Load History", "История нагрузки"],
+  "查看重置历史": ["View Reset History", "История сбросов"],
+  "标记已支付": ["Mark as Paid", "Отметить оплаченным"],
+  "标识": ["Identifier", "Идентификатор"],
+  "核对信息后保存。": [
+    "Verify the information before saving.",
+    "Проверьте данные перед сохранением."
+  ],
+  "核对兑换结果与使用用户。": [
+    "Review redemption results and redeeming users.",
+    "Проверьте результаты активации и активировавших пользователей."
+  ],
+  "核对并保存": ["Review & Save", "Проверить и сохранить"],
+  "桌面与移动客户端版本和下载地址。": [
+    "Desktop and mobile client versions and download URLs.",
+    "Версии и ссылки для загрузки настольных и мобильных клиентов."
+  ],
+  "检查定时任务、队列与失败任务。": [
+    "Inspect scheduled tasks, queues, and failed jobs.",
+    "Проверка планировщика задач, очередей и неудачных заданий."
+  ],
+  "模板": ["Template", "Шаблон"],
+  "次": ["times", "раз"],
+  "正在保存…": ["Saving…", "Сохранение…"],
+  "正在导出…": ["Exporting…", "Экспорт…"],
+  "正在执行…": ["Executing…", "Выполнение…"],
+  "正在查看用户 ID": ["Viewing User ID", "Просмотр пользователя с ID"],
+  "正在注册…": ["Registering…", "Регистрация…"],
+  "正在登录…": ["Signing in…", "Вход…"],
+  "正在读取…": ["Loading…", "Загрузка…"],
+  "正在读取数据…": ["Loading data…", "Загрузка данных…"],
+  "正在读取网关配置…": [
+    "Loading gateway configuration…",
+    "Загрузка конфигурации шлюза…"
+  ],
+  "正在读取选项…": ["Loading options…", "Загрузка вариантов…"],
+  "正式连接": ["Production Connection", "Рабочее подключение"],
+  "正文": ["Body", "Содержимое"],
+  "此操作可能影响账户、订阅或关联业务，请确认后继续。": [
+    "This action may affect accounts, subscriptions, or related operations. Please confirm to continue.",
+    "Это действие может затронуть аккаунты, подписки или связанные процессы. Подтвердите для продолжения."
+  ],
+  "此操作将提交到已连接的后台": [
+    "This action will be submitted to the connected backend",
+    "Это действие будет отправлено на подключённый бэкенд"
+  ],
+  "此菜单未提供可渲染的业务表单。": [
+    "This menu does not provide a renderable business form.",
+    "Это меню не предоставляет отображаемую рабочую форму."
+  ],
+  "每位用户使用次数": ["Uses per User", "Использований на пользователя"],
+  "每年 1 月 1 日": ["January 1 Annually", "Ежегодно 1 января"],
+  "每日兑换": ["Daily Redemptions", "Ежедневные активации"],
+  "每月 1 日": ["1st of Each Month", "1-го числа каждого месяца"],
+  "每行一项": ["One per line", "По одному на строку"],
+  "沟通记录": ["Message History", "История переписки"],
+  "没有找到匹配的结果": ["No matching results found", "Совпадений не найдено"],
+  "没有需要保存的更改": ["No changes to save", "Нет изменений для сохранения"],
+  "注册 Telegram Webhook": [
+    "Register Telegram Webhook",
+    "Зарегистрировать вебхук Telegram"
+  ],
+  "注册失败": ["Registration failed", "Ошибка регистрации"],
+  "注册试用套餐": [
+    "Trial Plan on Registration",
+    "Пробный тариф при регистрации"
+  ],
+  "注册邮箱验证": [
+    "Email Verification on Registration",
+    "Подтверждение Email при регистрации"
+  ],
+  "注册限制时长（分钟）": [
+    "Registration Rate Limit Window (min)",
+    "Окно ограничения регистраций (мин)"
+  ],
+  "流量上限（GB）": ["Traffic Limit (GB)", "Лимит трафика (GB)"],
+  "流量倍率": ["Traffic Multiplier", "Множитель трафика"],
+  "流量排行": ["Traffic Ranking", "Рейтинг трафика"],
+  "流量模式": ["Traffic Mode", "Режим трафика"],
+  "流量配额（GB）": ["Traffic Quota (GB)", "Квота трафика (GB)"],
+  "流量重置记录": ["Traffic Reset Logs", "Журнал сброса трафика"],
+  "流量（GB）": ["Traffic (GB)", "Трафик (GB)"],
+  "浅色模式": ["Light Mode", "Светлая тема"],
+  "消息内容": ["Message Content", "Текст сообщения"],
+  "深色模式": ["Dark Mode", "Тёмная тема"],
+  "深蓝": ["Deep Blue", "Тёмно-синий"],
+  "混淆类型": ["Obfuscation Type", "Тип обфускации"],
+  "清晰从容。": ["clear and composed.", "ясно и спокойно."],
+  "演示操作": ["Demo Action", "Демо-действие"],
+  "演示数据已保存": ["Demo data saved", "Демо-данные сохранены"],
+  "演示模式": ["Demo Mode", "Демо-режим"],
+  "演示模式 · 刷新后恢复初始数据": [
+    "Demo Mode · Refresh resets to initial data",
+    "Демо-режим · Обновление восстановит исходные данные"
+  ],
+  "演示环境": ["Demo Environment", "Демо-среда"],
+  "演示记录": ["Demo Records", "Демо-записи"],
+  "点击显示": ["Click to show", "Нажмите, чтобы показать"],
+  "父节点": ["Parent Node", "Родительский узел"],
+  "状态筛选": ["Status Filter", "Фильтр по статусу"],
+  "独立演示数据": ["Isolated demo data", "Изолированные демо-данные"],
+  "生成 ECH 配置": ["Generate ECH Config", "Сгенерировать конфигурацию ECH"],
+  "生成、停用和管理兑换码。": [
+    "Generate, disable, and manage redemption codes.",
+    "Генерация, отключение и управление кодами активации."
+  ],
+  "用户 CSV 已下载": ["User CSV downloaded", "CSV пользователей скачан"],
+  "用户 ID": ["User ID", "ID пользователя"],
+  "用户排序": ["Sort Users", "Сортировка пользователей"],
+  "用户排行": ["User Ranking", "Рейтинг пользователей"],
+  "用户数": ["Users", "Пользователи"],
+  "用户条款 URL": ["Terms of Service URL", "URL пользовательского соглашения"],
+  "用量排行": ["Usage Ranking", "Рейтинг потребления"],
+  "由后端生成 CSV，可包含订阅地址等账户信息，请妥善保管。": [
+    "CSV is generated by the backend and may contain subscription URLs and other account details. Please store it securely.",
+    "CSV формируется бэкендом и может содержать ссылки подписки и другие данные аккаунтов. Храните файл в безопасности."
+  ],
+  "留空则保持原密码": [
+    "Leave blank to keep current password",
+    "Оставьте пустым, чтобы сохранить текущий пароль"
+  ],
+  "留空表示不限制": [
+    "Leave blank for unlimited",
+    "Оставьте пустым, если без ограничений"
+  ],
+  "留空表示不限速": [
+    "Leave blank for no speed limit",
+    "Оставьте пустым, если без ограничения скорости"
+  ],
+  "留空表示长期有效": [
+    "Leave blank for permanent validity",
+    "Оставьте пустым для бессрочного действия"
+  ],
+  "登录、注册与验证规则。更改管理路径后需要重新登录。": [
+    "Login, registration, and verification rules. Re-login is required after changing the admin path.",
+    "Правила входа, регистрации и проверки. После смены пути управления потребуется повторный вход."
+  ],
+  "登录凭据": ["Login Credentials", "Учётные данные входа"],
+  "登录凭据仅保存在当前标签页会话中。密码不会写入配置或持久化存储。": [
+    "Login credentials are stored only in the current tab session. Passwords are never written to configuration or persistent storage.",
+    "Учётные данные хранятся только в сессии текущей вкладки. Пароли не записываются в конфигурацию или постоянное хранилище."
+  ],
+  "登录响应缺少授权凭据": [
+    "Login response is missing authorization credentials",
+    "В ответе на вход отсутствуют данные авторизации"
+  ],
+  "登录失败": ["Login failed", "Ошибка входа"],
+  "登录工作台": ["Sign In to Workspace", "Войти в рабочее пространство"],
+  "登录已过期，请重新登录。": [
+    "Session expired. Please sign in again.",
+    "Сессия истекла. Войдите снова."
+  ],
+  "登录管理工作台": ["Sign In to Admin Workspace", "Вход в панель управления"],
+  "百分比": ["Percentage", "Процент"],
+  "百分比优惠": ["Percentage Discount", "Процентная скидка"],
+  "的记录": [" records", " записей"],
+  "确认上传": ["Confirm Upload", "Подтвердить загрузку"],
+  "确认保存": ["Confirm Save", "Подтвердить сохранение"],
+  "确认保存配置": [
+    "Confirm Configuration Save",
+    "Подтвердить сохранение конфигурации"
+  ],
+  "确认创建": ["Confirm Creation", "Подтвердить создание"],
+  "确认执行": ["Confirm Execution", "Подтвердить выполнение"],
+  "确认执行这项操作？": [
+    "Confirm executing this action?",
+    "Подтвердить выполнение этого действия?"
+  ],
+  "确认提交": ["Confirm Submission", "Подтвердить отправку"],
+  "确认注册": ["Confirm Registration", "Подтвердить регистрацию"],
+  "确认退出": ["Confirm Sign Out", "Подтвердить выход"],
+  "礼品卡使用记录": [
+    "Gift Card Usage Logs",
+    "Журнал использования подарочных карт"
+  ],
+  "礼品卡兑换码": ["Gift Card Codes", "Коды подарочных карт"],
+  "礼品卡模板": ["Gift Card Templates", "Шаблоны подарочных карт"],
+  "礼品卡类型": ["Gift Card Type", "Тип подарочной карты"],
+  "礼品卡统计": ["Gift Card Statistics", "Статистика подарочных карт"],
+  "禁用兑换码": ["Disable Code", "Отключить код"],
+  "禁用所选": ["Disable Selected", "Отключить выбранные"],
+  "禁用所选账户": ["Disable Selected Accounts", "Отключить выбранные аккаунты"],
+  "禁用账户": ["Disable Account", "Отключить аккаунт"],
+  "站点主题与背景配置。": [
+    "Site theme and background configuration.",
+    "Настройки темы и фона сайта."
+  ],
+  "站点品牌、访问地址与注册规则。": [
+    "Site branding, access URL, and registration rules.",
+    "Брендинг сайта, адрес доступа и правила регистрации."
+  ],
+  "笔待处理": ["pending", "ожидает"],
+  "管理优惠额度、适用套餐与使用限制。": [
+    "Manage discount values, eligible plans, and usage limits.",
+    "Управление размером скидки, применимыми тарифами и лимитами использования."
+  ],
+  "管理各客户端的订阅模板原文。": [
+    "Manage raw subscription templates for each client.",
+    "Управление исходными шаблонами подписок для различных клиентов."
+  ],
+  "管理员回复": ["Admin Reply", "Ответ администратора"],
+  "管理员备注": ["Admin Notes", "Заметки администратора"],
+  "管理员权限": ["Administrator Privileges", "Права администратора"],
+  "管理工作台": ["Admin Workspace", "Панель управления"],
+  "管理用户端主题、外观与安装包。": [
+    "Manage user portal themes, appearance, and packages.",
+    "Управление темами пользовательского портала, оформлением и пакетами."
+  ],
+  "管理节点协议、访问权限、倍率与部署。": [
+    "Manage node protocols, access permissions, multipliers, and deployment.",
+    "Управление протоколами узлов, правами доступа, множителями и развёртыванием."
+  ],
+  "管理记录": ["Manage Records", "Управление записями"],
+  "管理账户": ["Manage Accounts", "Управление аккаунтами"],
+  "管理账户、订阅、用量和返利，完整保留用户关系。": [
+    "Manage accounts, subscriptions, usage, and rebates while preserving user relationships.",
+    "Управление аккаунтами, подписками, трафиком и вознаграждениями с полным сохранением связей пользователей."
+  ],
+  "管理路径": ["Admin Path", "Путь управления"],
+  "管理路径已修改，请使用新路径重新登录。": [
+    "Admin path updated. Please sign in again using the new path.",
+    "Путь управления изменён. Войдите снова по новому пути."
+  ],
+  "管理路径无效": ["Invalid admin path", "Недопустимый путь управления"],
+  "管理运行节点的服务器与部署信息。": [
+    "Manage servers running nodes and deployment details.",
+    "Управление серверами, на которых работают узлы, и данными развёртывания."
+  ],
+  "管理邮箱": ["Admin Email", "Email администратора"],
+  "系统": ["System", "Система"],
+  "系统与运营": ["System & Operations", "Система и операции"],
+  "系统状态": ["System Status", "Состояние системы"],
+  "系统配置分组": ["System Settings Groups", "Группы системных настроек"],
+  "累计使用记录": ["Total Redemptions", "Всего активаций"],
+  "累计发行数量": ["Total Issued", "Всего выпущено"],
+  "累计已使用数量": ["Total Redeemed", "Всего использовано"],
+  "组织套餐和节点的访问范围。": [
+    "Organize access scopes for plans and nodes.",
+    "Организация областей доступа для тарифов и узлов."
+  ],
+  "续费订单事件 ID": [
+    "Renewal Order Event ID",
+    "ID события заказа на продление"
+  ],
+  "维护帮助文章、分类与使用指南。": [
+    "Maintain help articles, categories, and user guides.",
+    "Ведение справочных статей, категорий и руководств."
+  ],
+  "维护扩展功能、安装状态与配置。": [
+    "Maintain extensions, installation status, and configuration.",
+    "Управление расширениями, статусом установки и конфигурацией."
+  ],
+  "维护支付通道、回调域名与手续费。": [
+    "Maintain payment gateways, callback domains, and fees.",
+    "Управление платёжными шлюзами, доменами обратного вызова и комиссиями."
+  ],
+  "维护订阅权益、价格与购买规则。": [
+    "Maintain subscription benefits, pricing, and purchase rules.",
+    "Управление параметрами подписки, ценами и правилами покупки."
+  ],
+  "维护邮件标题和正文模板。": [
+    "Maintain email subject and body templates.",
+    "Управление шаблонами тем и текста писем."
+  ],
+  "绿色": ["Green", "Зелёный"],
+  "编辑正文": ["Edit Content", "Редактировать текст"],
+  "编辑资料": ["Edit Profile", "Редактировать профиль"],
+  "网关表单读取失败，可重新读取或核对高级配置原文。": [
+    "Failed to load gateway form. Reload or inspect the raw advanced configuration.",
+    "Не удалось загрузить форму шлюза. Повторите загрузку или проверьте исходную расширенную конфигурацию."
+  ],
+  "网关配置": ["Gateway Configuration", "Конфигурация шлюза"],
+  "网络暂时不可用，请重试。": [
+    "Network is temporarily unavailable. Please try again.",
+    "Сеть временно недоступна. Повторите попытку."
+  ],
+  "背景图片 URL": ["Background Image URL", "URL фонового изображения"],
+  "自动确认佣金": ["Auto-Confirm Commission", "Автоподтверждение комиссии"],
+  "自定义出站": ["Custom Outbound", "Пользовательский исходящий"],
+  "自定义显示列": ["Custom Columns", "Настройка столбцов"],
+  "自定义路由": ["Custom Routing", "Пользовательская маршрутизация"],
+  "节点与服务器": ["Nodes & Servers", "Узлы и серверы"],
+  "节点代码": ["Node Code", "Код узла"],
+  "节点协议": ["Node Protocol", "Протокол узла"],
+  "节点协议筛选": ["Filter by Node Protocol", "Фильтр по протоколу узла"],
+  "节点排行": ["Node Ranking", "Рейтинг узлов"],
+  "节点通信与设备限制。": [
+    "Node communication and device limits.",
+    "Связь с узлами и ограничения устройств."
+  ],
+  "规则名称": ["Rule Name", "Название правила"],
+  "触发来源": ["Trigger Source", "Источник события"],
+  "订阅 URL": ["Subscription URL", "URL подписки"],
+  "订阅 UUID": ["Subscription UUID", "UUID подписки"],
+  "订阅与流量": ["Subscriptions & Traffic", "Подписки и трафик"],
+  "订阅凭据": ["Subscription Credentials", "Учётные данные подписки"],
+  "订阅周期": ["Billing Cycle", "Период подписки"],
+  "订阅地址": ["Subscription URL", "Ссылка подписки"],
+  "设置分组": ["Settings Groups", "Группы настроек"],
+  "访问与流量": ["Access & Traffic", "Доступ и трафик"],
+  "证书配置": ["Certificate Configuration", "Конфигурация сертификата"],
+  "试用时长（小时）": [
+    "Trial Duration (hours)",
+    "Длительность пробного периода (часы)"
+  ],
+  "试试其他关键词，或调整筛选条件。": [
+    "Try different keywords or adjust your filters.",
+    "Попробуйте другие ключевые слова или измените условия фильтрации."
+  ],
+  "详情": ["Details", "Подробности"],
+  "请从侧栏选择需要的功能。": [
+    "Select a feature from the sidebar.",
+    "Выберите нужный раздел в боковой панели."
+  ],
+  "请先在连接设置中填写管理路径。": [
+    "Please enter the admin path in Connection Settings first.",
+    "Сначала укажите путь управления в настройках подключения."
+  ],
+  "请先登录管理账户": [
+    "Please sign in with an admin account first",
+    "Сначала войдите с учётной записью администратора"
+  ],
+  "请先选择用户": [
+    "Please select users first",
+    "Сначала выберите пользователей"
+  ],
+  "请先配置管理路径": [
+    "Please configure the admin path first",
+    "Сначала настройте путь управления"
+  ],
+  "请求方式": ["Request Method", "Метод запроса"],
+  "请求结果未确认，请刷新记录核对后再操作，避免重复提交。": [
+    "Request result unconfirmed. Refresh and verify records before retrying to avoid duplicate submissions.",
+    "Результат запроса не подтверждён. Обновите и проверьте записи перед повторным действием, чтобы избежать дублирования."
+  ],
+  "请确认后继续。": [
+    "Please confirm to continue.",
+    "Подтвердите для продолжения."
+  ],
+  "请稍后重试。": ["Please try again later.", "Повторите попытку позже."],
+  "请调整搜索或筛选条件。": [
+    "Please adjust your search or filter criteria.",
+    "Измените параметры поиска или фильтрации."
+  ],
+  "请选择": ["Please select", "Выберите"],
+  "请选择 ZIP 安装包": ["Please select a ZIP package", "Выберите ZIP-пакет"],
+  "请选择可信来源的 ZIP 安装包。": [
+    "Please select a ZIP package from a trusted source.",
+    "Выберите ZIP-пакет из надёжного источника."
+  ],
+  "请重新打开页面，已保存的数据不受影响。": [
+    "Please reopen the page; saved data is unaffected.",
+    "Откройте страницу заново; сохранённые данные не затронуты."
+  ],
+  "读取失败": ["Failed to load", "Ошибка загрузки"],
+  "调整": ["Adjust", "Настроить"],
+  "调整外观和后台连接。": [
+    "Adjust appearance and backend connection.",
+    "Настройка оформления и подключения к бэкенду."
+  ],
+  "调整排序": ["Reorder", "Изменить порядок"],
+  "账户与订阅": ["Accounts & Subscriptions", "Аккаунты и подписки"],
+  "账户余额（元）": ["Account Balance (CNY)", "Баланс аккаунта (CNY)"],
+  "账户权限": ["Account Permissions", "Права аккаунта"],
+  "账户正常": ["Active", "Активен"],
+  "账户禁用": ["Banned", "Заблокирован"],
+  "购买规则": ["Purchase Rules", "Правила покупки"],
+  "路由规则": ["Routing Rules", "Правила маршрутизации"],
+  "跳到主要内容": ["Skip to main content", "Перейти к основному содержимому"],
+  "跳跃间隔": ["Hop Interval", "Интервал смены портов"],
+  "输入管理账户密码": [
+    "Enter admin account password",
+    "Введите пароль учётной записи администратора"
+  ],
+  "运营": ["Operations", "Операции"],
+  "返利比例（%）": ["Rebate Rate (%)", "Ставка вознаграждения (%)"],
+  "返回总览": ["Back to Overview", "Вернуться к обзору"],
+  "返回插件管理": [
+    "Back to Plugin Management",
+    "Вернуться к управлению плагинами"
+  ],
+  "返回检查": ["Back to Check", "Вернуться к проверке"],
+  "返回用户": ["Back to Users", "Вернуться к пользователям"],
+  "返回表单": ["Back to Form", "Вернуться к форме"],
+  "这个扩展没有提供配置表单。": [
+    "This extension does not provide a configuration form.",
+    "Это расширение не предоставляет форму конфигурации."
+  ],
+  "这个账户没有管理员权限，请使用管理账户登录。": [
+    "This account lacks administrator privileges. Please sign in with an admin account.",
+    "У этой учётной записи нет прав администратора. Войдите с аккаунтом администратора."
+  ],
+  "连接地址": ["Connection Address", "Адрес подключения"],
+  "连接设置": ["Connection Settings", "Настройки подключения"],
+  "追踪流量重置原因和历史。": [
+    "Track traffic reset reasons and history.",
+    "Отслеживание причин и истории сброса трафика."
+  ],
+  "退出管理工作台？": [
+    "Sign out of the admin workspace?",
+    "Выйти из панели управления?"
+  ],
+  "适用周期": ["Eligible Cycles", "Применимые периоды"],
+  "适用套餐": ["Eligible Plans", "Применимые тарифы"],
+  "选择安装包": ["Select Package", "Выбрать пакет"],
+  "选择本页": ["Select Page", "Выбрать страницу"],
+  "选项加载失败": ["Failed to load options", "Не удалось загрузить варианты"],
+  "选项加载失败，点击重试": [
+    "Failed to load options, click to retry",
+    "Не удалось загрузить варианты, нажмите для повтора"
+  ],
+  "邀请与佣金": ["Invites & Commissions", "Приглашения и комиссии"],
+  "邀请人 ID": ["Inviter ID", "ID пригласившего"],
+  "邀请奖励、佣金确认与提现规则。": [
+    "Invite rewards, commission confirmation, and withdrawal rules.",
+    "Вознаграждения за приглашения, подтверждение комиссий и правила вывода."
+  ],
+  "邀请码永久有效": ["Invite Codes Never Expire", "Бессрочные инвайт-коды"],
+  "邀请码生成上限": [
+    "Max Invite Codes Generated",
+    "Макс. количество создаваемых инвайт-кодов"
+  ],
+  "邮件标题": ["Email Subject", "Тема письма"],
+  "邮件正文": ["Email Body", "Текст письма"],
+  "邮件正文请在": [
+    "Edit the email body in ",
+    "Редактируйте текст письма в разделе "
+  ],
+  "邮箱前缀": ["Email Prefix", "Префикс Email"],
+  "邮箱域名": ["Email Domain", "Домен Email"],
+  "邮箱白名单后缀": ["Whitelisted Email Suffixes", "Разрешённые домены Email"],
+  "配置 ": ["Configure ", "Настройка "],
+  "配置发件服务。邮件发送仅在明确点击发送时执行。": [
+    "Configure outbound mail service. Emails are sent only when explicitly triggered.",
+    "Настройка исходящей почтовой службы. Письма отправляются только при явном нажатии кнопки отправки."
+  ],
+  "配置已保存": ["Configuration saved", "Конфигурация сохранена"],
+  "配置已保存并重新读取确认": [
+    "Configuration saved and verified",
+    "Конфигурация сохранена и проверена"
+  ],
+  "配置流量匹配和出站动作。": [
+    "Configure traffic matching and outbound actions.",
+    "Настройка правил сопоставления трафика и исходящих действий."
+  ],
+  "配置礼品卡权益、领取条件和使用限制。": [
+    "Configure gift card benefits, claim conditions, and usage limits.",
+    "Настройка бонусов подарочной карты, условий получения и лимитов использования."
+  ],
+  "配置读取失败": [
+    "Failed to load configuration",
+    "Ошибка загрузки конфигурации"
+  ],
+  "重新加载": ["Reload", "Перезагрузить"],
+  "重新读取": ["Reload Data", "Перечитать"],
+  "重置前用量": ["Usage Before Reset", "Использовано до сброса"],
+  "重置方式": ["Reset Method", "Способ сброса"],
+  "重置服务器令牌": ["Reset Server Token", "Сбросить токен сервера"],
+  "重置节点流量": ["Reset Node Traffic", "Сбросить трафик узла"],
+  "重置订阅凭据": [
+    "Reset Subscription Credentials",
+    "Сбросить данные подписки"
+  ],
+  "金额优惠": ["Fixed Amount Discount", "Фиксированная скидка"],
+  "金额（分）": ["Amount (cents)", "Сумма (центы)"],
+  "队列与定时任务": ["Queues & Scheduled Tasks", "Очереди и планировщик задач"],
+  "队列工作负载": ["Queue Workload", "Нагрузка очередей"],
+  "队列统计": ["Queue Statistics", "Статистика очередей"],
+  "降序": ["Descending", "По убыванию"],
+  "限制 Gmail 别名": ["Block Gmail Aliases", "Запретить псевдонимы Gmail"],
+  "限制同 IP 注册": [
+    "Limit Registrations per IP",
+    "Ограничить регистрации с одного IP"
+  ],
+  "限制密码错误次数": [
+    "Limit Failed Password Attempts",
+    "Ограничить неверные попытки ввода пароля"
+  ],
+  "限速（Mbps）": ["Speed Limit (Mbps)", "Ограничение скорости (Mbps)"],
+  "隐藏": ["Hide", "Скрыть"],
+  "隐藏密码": ["Hide Password", "Скрыть пароль"],
+  "集中处理用户问题与沟通记录。": [
+    "Handle user inquiries and communication history in one place.",
+    "Централизованная работа с обращениями пользователей и историей переписки."
+  ],
+  "需要关注": ["Needs Attention", "Требует внимания"],
+  "面额 / 比例": ["Amount / Rate", "Номинал / Ставка"],
+  "面额（分）或比例（%）": [
+    "Amount (cents) or Rate (%)",
+    "Сумма (центы) или ставка (%)"
+  ],
+  "页头风格": ["Header Style", "Стиль шапки"],
+  "页面不存在": ["Page Not Found", "Страница не найдена"],
+  "页面暂时无法显示": [
+    "Page Temporarily Unavailable",
+    "Страница временно недоступна"
+  ],
+  "领取条件": ["Claim Conditions", "Условия получения"],
+  "首次佣金": ["Initial Commission", "Первичная комиссия"],
+  "高": ["High", "Высокий"],
+  "高级配置原文": [
+    "Raw Advanced Configuration",
+    "Исходная расширенная конфигурация"
+  ],
+  "黑色": ["Black", "Чёрный"],
+  "默认": ["Default", "По умолчанию"],
+  "默认排序": ["Default Sort", "Сортировка по умолчанию"],
+  "默认返利比例（%）": [
+    "Default Rebate Rate (%)",
+    "Ставка вознаграждения по умолчанию (%)"
+  ],
+  "{0} 不能小于 {1}": ["{0} must be at least {1}", "{0}: минимум {1}"],
+  "{0} 不能大于 {1}": ["{0} must not exceed {1}", "{0}: максимум {1}"],
+  "{0} 必须为整数": ["{0} must be an integer", "{0}: требуется целое число"],
+  "{0} 格式不正确": ["Invalid {0}", "Неверный формат: {0}"],
+  "{0} 至少需要 8 个字符": [
+    "{0} requires at least 8 characters",
+    "{0}: не менее 8 символов"
+  ],
+  "请填写{0}": ["Enter {0}", "Заполните {0}"],
+  "{0} 的格式不正确，请检查。": [
+    "Check the format of {0}.",
+    "Проверьте формат {0}."
+  ],
+  "{0} 必须是有效数字": ["{0} must be a valid number", "{0}: требуется число"],
+  "{0} 不是有效时间": ["{0} is not a valid date", "{0}: неверная дата"],
+  "活跃用户：{0}": ["Active users: {0}", "Активные пользователи: {0}"],
+  "在线用户：{0}": ["Online users: {0}", "Пользователи онлайн: {0}"],
+  "上传 {0} · 下载 {1}": [
+    "Upload {0} · Download {1}",
+    "Отправлено {0} · Загружено {1}"
+  ],
+  "即将操作 {0}，可能影响正在使用的服务。": [
+    "This will affect {0} and may affect active services.",
+    "Операция затронет {0} и может повлиять на активные службы."
+  ],
+  "已导出{0}记录": ["Exported {0} records", "Экспортированы записи: {0}"],
+  "管理{0}": ["Manage {0}", "Управление {0}"],
+  "{0} 位用户": ["{0} users", "Пользователей: {0}"],
+  "{0} 个节点": ["{0} nodes", "Узлов: {0}"],
+  "{0} 条记录": ["{0} records", "Записей: {0}"],
+  "搜索{0}": ["Search {0}", "Поиск: {0}"],
+  "选择记录{0}": ["Select record {0}", "Выбрать запись {0}"],
+  "{0} 项配置将被更新，请核对更改范围。": [
+    "{0} settings will change. Review before saving.",
+    "Будут изменены настройки: {0}. Проверьте перед сохранением."
+  ],
+  "新建用户管理": ["Create: User Management", "Создать запись: Пользователи"],
+  "编辑用户管理": ["Edit: User Management", "Изменить запись: Пользователи"],
+  "用户管理详情": ["User Management · Details", "Пользователи · Подробности"],
+  "新建订单管理": [
+    "Create: Order Management",
+    "Создать запись: Управление заказами"
+  ],
+  "编辑订单管理": [
+    "Edit: Order Management",
+    "Изменить запись: Управление заказами"
+  ],
+  "订单管理详情": [
+    "Order Management · Details",
+    "Управление заказами · Подробности"
+  ],
+  "新建工单管理": ["Create: Ticket Management", "Создать запись: Тикеты"],
+  "编辑工单管理": ["Edit: Ticket Management", "Изменить запись: Тикеты"],
+  "工单管理详情": ["Ticket Management · Details", "Тикеты · Подробности"],
+  "新建套餐管理": ["Create: Plan Management", "Создать запись: Тарифы"],
+  "编辑套餐管理": ["Edit: Plan Management", "Изменить запись: Тарифы"],
+  "套餐管理详情": ["Plan Management · Details", "Тарифы · Подробности"],
+  "新建节点管理": ["Create: Node Management", "Создать запись: Узлы"],
+  "编辑节点管理": ["Edit: Node Management", "Изменить запись: Узлы"],
+  "节点管理详情": ["Node Management · Details", "Узлы · Подробности"],
+  "新建服务器管理": [
+    "Create: Server Management",
+    "Создать запись: Управление серверами"
+  ],
+  "编辑服务器管理": [
+    "Edit: Server Management",
+    "Изменить запись: Управление серверами"
+  ],
+  "服务器管理详情": [
+    "Server Management · Details",
+    "Управление серверами · Подробности"
+  ],
+  "新建权限组管理": [
+    "Create: Permission Groups",
+    "Создать запись: Группы прав"
+  ],
+  "编辑权限组管理": ["Edit: Permission Groups", "Изменить запись: Группы прав"],
+  "权限组管理详情": [
+    "Permission Groups · Details",
+    "Группы прав · Подробности"
+  ],
+  "新建路由管理": ["Create: Route Management", "Создать запись: Маршруты"],
+  "编辑路由管理": ["Edit: Route Management", "Изменить запись: Маршруты"],
+  "路由管理详情": ["Route Management · Details", "Маршруты · Подробности"],
+  "新建公告管理": ["Create: Notice Management", "Создать запись: Объявления"],
+  "编辑公告管理": ["Edit: Notice Management", "Изменить запись: Объявления"],
+  "公告管理详情": ["Notice Management · Details", "Объявления · Подробности"],
+  "新建知识库管理": ["Create: Knowledge Base", "Создать запись: База знаний"],
+  "编辑知识库管理": ["Edit: Knowledge Base", "Изменить запись: База знаний"],
+  "知识库管理详情": ["Knowledge Base · Details", "База знаний · Подробности"],
+  "新建优惠券管理": ["Create: Coupon Management", "Создать запись: Купоны"],
+  "编辑优惠券管理": ["Edit: Coupon Management", "Изменить запись: Купоны"],
+  "优惠券管理详情": ["Coupon Management · Details", "Купоны · Подробности"],
+  "新建礼品卡模板": [
+    "Create: Gift Card Templates",
+    "Создать запись: Шаблоны подарочных карт"
+  ],
+  "编辑礼品卡模板": [
+    "Edit: Gift Card Templates",
+    "Изменить запись: Шаблоны подарочных карт"
+  ],
+  "礼品卡模板详情": [
+    "Gift Card Templates · Details",
+    "Шаблоны подарочных карт · Подробности"
+  ],
+  "新建礼品卡兑换码": [
+    "Create: Gift Card Codes",
+    "Создать запись: Коды подарочных карт"
+  ],
+  "编辑礼品卡兑换码": [
+    "Edit: Gift Card Codes",
+    "Изменить запись: Коды подарочных карт"
+  ],
+  "礼品卡兑换码详情": [
+    "Gift Card Codes · Details",
+    "Коды подарочных карт · Подробности"
+  ],
+  "新建礼品卡使用记录": [
+    "Create: Gift Card Usage Logs",
+    "Создать запись: Журнал использования подарочных карт"
+  ],
+  "编辑礼品卡使用记录": [
+    "Edit: Gift Card Usage Logs",
+    "Изменить запись: Журнал использования подарочных карт"
+  ],
+  "礼品卡使用记录详情": [
+    "Gift Card Usage Logs · Details",
+    "Журнал использования подарочных карт · Подробности"
+  ],
+  "新建支付配置": [
+    "Create: Payment Configuration",
+    "Создать запись: Платежные методы"
+  ],
+  "编辑支付配置": [
+    "Edit: Payment Configuration",
+    "Изменить запись: Платежные методы"
+  ],
+  "支付配置详情": [
+    "Payment Configuration · Details",
+    "Платежные методы · Подробности"
+  ],
+  "新建邮件模板": ["Create: Email Templates", "Создать запись: Шаблоны писем"],
+  "编辑邮件模板": ["Edit: Email Templates", "Изменить запись: Шаблоны писем"],
+  "邮件模板详情": ["Email Templates · Details", "Шаблоны писем · Подробности"],
+  "新建流量重置记录": [
+    "Create: Traffic Reset Logs",
+    "Создать запись: Журнал сброса трафика"
+  ],
+  "编辑流量重置记录": [
+    "Edit: Traffic Reset Logs",
+    "Изменить запись: Журнал сброса трафика"
+  ],
+  "流量重置记录详情": [
+    "Traffic Reset Logs · Details",
+    "Журнал сброса трафика · Подробности"
+  ],
+  "新建操作日志": ["Create: Audit Logs", "Создать запись: Журнал операций"],
+  "编辑操作日志": ["Edit: Audit Logs", "Изменить запись: Журнал операций"],
+  "操作日志详情": ["Audit Logs · Details", "Журнал операций · Подробности"],
+  "创建结果未确认，请刷新核对，避免重复创建。": [
+    "Creation result is uncertain. Check the records before creating again.",
+    "Результат создания не подтверждён. Проверьте записи перед повторной попыткой."
+  ],
+  "月付价格（元）": ["Monthly price (CNY)", "Цена за месяц (CNY)"],
+  "季付价格（元）": ["Quarterly price (CNY)", "Цена за квартал (CNY)"],
+  "半年付价格（元）": ["Half-year price (CNY)", "Цена за полгода (CNY)"],
+  "年付价格（元）": ["Yearly price (CNY)", "Цена за год (CNY)"],
+  "两年付价格（元）": ["Two-year price (CNY)", "Цена за два года (CNY)"],
+  "三年付价格（元）": ["Three-year price (CNY)", "Цена за три года (CNY)"],
+  "一次性价格（元）": ["One-time price (CNY)", "Разовая цена (CNY)"],
+  "重置包价格（元）": ["Traffic reset price (CNY)", "Цена сброса трафика (CNY)"]
+}

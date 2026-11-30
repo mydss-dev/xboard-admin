@@ -1,3 +1,4 @@
+import { t as translate } from "../core/i18n.ts";
 import { useQuery } from "@tanstack/react-query";
 import { Activity, RefreshCw } from "lucide-react";
 import { useRuntime } from "../core/runtime";
@@ -16,14 +17,14 @@ export function StatusPage() {
     <>
       <PageHeading
         eyebrow="SYSTEM HEALTH"
-        title="系统状态"
-        description="检查定时任务、队列与失败任务。"
+        title={translate("系统状态")}
+        description={translate("检查定时任务、队列与失败任务。")}
       />
       <div className="status-panels">
         {queries.map((q) => (
           <StatusPanel
             key={q.path}
-            title={q.title}
+            title={translate(q.title)}
             path={q.path}
             mode={runtime.session?.mode ?? ""}
           />
@@ -49,11 +50,11 @@ function StatusPanel({
         .data,
   });
   let value = query.data;
-  if (title === "系统状态") {
+  if (path === "/system/getSystemStatus") {
     const d = record(value);
     value = {
-      定时任务: d.schedule ? "正常" : "未运行",
-      队列: d.horizon ? "正常" : "未运行",
+      定时任务: d.schedule ? translate("正常") : translate("未运行"),
+      队列: d.horizon ? translate("正常") : translate("未运行"),
       最近执行: d.schedule_last_runtime,
     };
   }
@@ -62,7 +63,7 @@ function StatusPanel({
       <div className="section-heading">
         <h2>
           <Activity size={16} />
-          {title}
+          {translate(title)}
         </h2>
         <button
           className="icon-button"
@@ -78,7 +79,7 @@ function StatusPanel({
         ) : query.isError ? (
           <ErrorState error={query.error} retry={() => query.refetch()} />
         ) : Array.isArray(value) && !value.length ? (
-          <Badge>暂无记录</Badge>
+          <Badge>{translate("暂无记录")}</Badge>
         ) : (
           <DataView data={value as RecordData} />
         )}

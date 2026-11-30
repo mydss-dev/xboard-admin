@@ -205,6 +205,7 @@ export const resources: Resource[] = [
       source("plan_id", "订阅套餐", "plans"),
       f("expired_at", "到期时间", "date"),
       n("generate_count", "生成数量", { min: 1, max: 500, initial: 1 }),
+      b("download_csv", "创建后下载账号 CSV"),
     ],
     drop: "/user/destroy",
     actions: [
@@ -397,6 +398,12 @@ export const resources: Resource[] = [
         { group: "套餐权益", initial: 0 },
       ),
       f("tags", "标签", "array", { group: "套餐权益" }),
+      f("force_update", "同步更新已有用户", "boolean", {
+        editOnly: true,
+        initial: false,
+        group: "套餐权益",
+        hint: "将同步已有用户的权限组、流量配额、限速和设备限制。请核对后勾选。",
+      }),
       ...Object.entries(pricePeriods).map(([key, label]) =>
         n("prices." + key, label + "价格（元）", {
           step: 0.01,

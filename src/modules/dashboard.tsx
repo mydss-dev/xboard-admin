@@ -1,3 +1,4 @@
+import { t as translate } from "../core/i18n.ts";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -73,8 +74,10 @@ export function DashboardPage() {
     <>
       <PageHeading
         eyebrow="OVERVIEW"
-        title="工作总览"
-        description="了解收入、用户和节点状态，把精力留给重要的事。"
+        title={translate("工作总览")}
+        description={translate(
+          "了解收入、用户和节点状态，把精力留给重要的事。",
+        )}
       >
         <span className="date-label">{datetime(Date.now() / 1000, true)}</span>
         <button
@@ -85,7 +88,7 @@ export function DashboardPage() {
           }}
         >
           <RefreshCw size={15} />
-          刷新概况
+          {translate("刷新概况")}
         </button>
       </PageHeading>
       {stats.isLoading ? (
@@ -96,29 +99,31 @@ export function DashboardPage() {
         <>
           <div className="stats-grid">
             <Stat
-              label="今日收入"
+              label={translate("今日收入")}
               value={money(data.todayIncome ?? data.day_income)}
-              detail="已支付订单，按后台统计口径"
+              detail={translate("已支付订单，按后台统计口径")}
               icon={Wallet}
             />
             <Stat
-              label="本月收入"
+              label={translate("本月收入")}
               value={money(data.currentMonthIncome ?? data.month_income)}
-              detail="本月累计收入"
+              detail={translate("本月累计收入")}
               icon={ReceiptText}
               tone="purple"
             />
             <Stat
-              label="全部用户"
+              label={translate("全部用户")}
               value={text(data.totalUsers ?? data.user_total)}
-              detail={`活跃用户：${text(data.activeUsers)}`}
+              detail={translate("活跃用户：{0}", [text(data.activeUsers)])}
               icon={Users}
               tone="green"
             />
             <Stat
-              label="在线节点"
+              label={translate("在线节点")}
               value={text(data.onlineNodes ?? data.online_nodes)}
-              detail={`在线用户：${text(data.onlineUsers ?? data.online_users)}`}
+              detail={translate("在线用户：{0}", [
+                text(data.onlineUsers ?? data.online_users),
+              ])}
               icon={Activity}
               tone="orange"
             />
@@ -127,9 +132,10 @@ export function DashboardPage() {
             <section className="card revenue-card">
               <div className="section-heading">
                 <div>
-                  <h2>收入趋势</h2>
+                  <h2>{translate("收入趋势")}</h2>
                   <p>
-                    {start} 至 {end}
+                    {start} {translate("至")}
+                    {end}
                   </p>
                 </div>
                 <div className="segmented">
@@ -139,7 +145,7 @@ export function DashboardPage() {
                       className={days === d ? "selected" : ""}
                       onClick={() => setDays(d)}
                     >
-                      {d} 天
+                      {d} {translate("天")}
                     </button>
                   ))}
                 </div>
@@ -154,15 +160,15 @@ export function DashboardPage() {
                     <strong>{money(summary.paid_total)}</strong>
                     <span>
                       <i />
-                      已支付订单收入
+                      {translate("已支付订单收入")}
                     </span>
                   </div>
                   {daily.length ? (
                     <RevenueChart rows={daily} />
                   ) : (
                     <Empty
-                      title="暂无收入记录"
-                      description="当前日期范围内没有统计记录。"
+                      title={translate("暂无收入记录")}
+                      description={translate("当前日期范围内没有统计记录。")}
                     />
                   )}
                 </>
@@ -171,8 +177,8 @@ export function DashboardPage() {
             <section className="card attention-card">
               <div className="section-heading">
                 <div>
-                  <h2>需要关注</h2>
-                  <p>待处理事项，集中查看</p>
+                  <h2>{translate("需要关注")}</h2>
+                  <p>{translate("待处理事项，集中查看")}</p>
                 </div>
               </div>
               <Link className="attention-item" to="/tickets?status=0">
@@ -180,10 +186,10 @@ export function DashboardPage() {
                   <ReceiptText size={18} />
                 </span>
                 <div>
-                  <strong>待处理工单</strong>
+                  <strong>{translate("待处理工单")}</strong>
                   <p>
                     {text(data.ticketPendingTotal ?? data.ticket_pending_total)}{" "}
-                    条待处理
+                    {translate("条待处理")}
                   </p>
                 </div>
                 <ArrowRight size={16} />
@@ -193,13 +199,13 @@ export function DashboardPage() {
                   <Wallet size={18} />
                 </span>
                 <div>
-                  <strong>待确认佣金</strong>
+                  <strong>{translate("待确认佣金")}</strong>
                   <p>
                     {text(
                       data.commissionPendingTotal ??
                         data.commission_pending_total,
                     )}{" "}
-                    笔待处理
+                    {translate("笔待处理")}
                   </p>
                 </div>
                 <ArrowRight size={16} />
@@ -209,8 +215,8 @@ export function DashboardPage() {
                   <ShieldCheck size={18} />
                 </span>
                 <div>
-                  <strong>系统状态</strong>
-                  <p>队列与定时任务</p>
+                  <strong>{translate("系统状态")}</strong>
+                  <p>{translate("队列与定时任务")}</p>
                 </div>
                 <ArrowRight size={16} />
               </Link>
@@ -218,24 +224,27 @@ export function DashboardPage() {
           </div>
           <div className="stats-grid three">
             <Stat
-              label="本月新增用户"
+              label={translate("本月新增用户")}
               value={text(
                 data.currentMonthNewUsers ?? data.month_register_total,
               )}
-              detail="按后台自然月统计"
+              detail={translate("按后台自然月统计")}
               icon={Users}
             />
             <Stat
-              label="今日流量"
+              label={translate("今日流量")}
               value={bytes(record(data.todayTraffic).total)}
-              detail={`上传 ${bytes(record(data.todayTraffic).upload)} · 下载 ${bytes(record(data.todayTraffic).download)}`}
+              detail={translate("上传 {0} · 下载 {1}", [
+                bytes(record(data.todayTraffic).upload),
+                bytes(record(data.todayTraffic).download),
+              ])}
               icon={Activity}
               tone="green"
             />
             <Stat
-              label="本月流量"
+              label={translate("本月流量")}
               value={bytes(record(data.monthTraffic).total)}
-              detail="本月节点上报流量合计"
+              detail={translate("本月节点上报流量合计")}
               icon={Activity}
               tone="purple"
             />
@@ -271,7 +280,7 @@ function RevenueChart({ rows }: { rows: RecordData[] }) {
       <svg
         viewBox={`-8 -5 ${width + 16} ${height + 20}`}
         role="img"
-        aria-label="已支付收入趋势"
+        aria-label={translate("已支付收入趋势")}
         preserveAspectRatio="none"
       >
         <defs>

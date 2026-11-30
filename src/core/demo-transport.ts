@@ -5,6 +5,11 @@ import type { Requester } from "./http";
 import { settingsGroups } from "../modules/settings-schema.ts";
 export function createDemoTransport(): Requester {
   const now = Math.floor(Date.now() / 1000);
+  let pluginRows: RecordData[] = [
+    { id: 1, domain: "demo.example", requests: 20, is_monitored: true },
+  ];
+  let nextPluginId = 2;
+
   const store: Record<string, RecordData[]> = {
     users: initialUsers.map((u) => ({
       id: u.id,
@@ -227,8 +232,39 @@ export function createDemoTransport(): Requester {
         version: "1.0.0",
         description: "演示扩展功能",
         is_installed: true,
-        is_enabled: false,
+        is_enabled: true,
         config: [],
+        admin_menus: [{ id: "records", path: "records", title: "流量记录" }],
+        admin_crud: {
+          records: {
+            version: 1,
+            title: "插件流量记录",
+            description: "演示插件业务管理",
+            id_field: "id",
+            api: {
+              list: "/plugin/example/records/fetch",
+              save: "/plugin/example/records/save",
+              delete: "/plugin/example/records/delete",
+            },
+            columns: [
+              { key: "id", title: "ID", type: "number", sortable: true },
+              { key: "domain", title: "域名", searchable: true },
+              {
+                key: "requests",
+                title: "请求数",
+                type: "number",
+                sortable: true,
+              },
+              { key: "is_monitored", title: "监控", type: "boolean" },
+            ],
+            form: {
+              domain: { type: "string", label: "域名", required: true },
+              requests: { type: "number", label: "请求数", value: 0 },
+              is_monitored: { type: "boolean", label: "监控", value: false },
+            },
+            actions: { create: true, edit: true, delete: true },
+          },
+        },
       },
     ],
     themes: [
@@ -260,13 +296,39 @@ export function createDemoTransport(): Requester {
   };
   return async function (method, path, body = {}, options = {}) {
     const data = record(body);
-    if (options.blob)
+    if (options.blob && path !== "/user/generate" && path !== "/user/dumpCSV")
       return new Blob(
         [store["gift-codes"].map((row) => String(row.code)).join("\n")],
         { type: "text/plain" },
       );
     if (options.public)
       return { data: { is_admin: true, auth_data: "demo-session" } };
+    if (path === "/user/dumpCSV") {
+      const rows =
+        data.scope === "selected"
+          ? store.users.filter((r) =>
+              (data.user_ids as unknown[]).includes(r.id),
+            )
+          : store.users;
+      return new Blob(
+        ["email,id\n" + rows.map((r) => `${r.email},${r.id}`).join("\n")],
+        { type: "text/csv" },
+      );
+    }
+    if (path === "/config/setTelegramWebhook")
+      return {
+        data: {
+          success: true,
+          webhook_base_url: "https://demo.example",
+          webhook_url: "https://demo.example/api/v1/guest/telegram/webhook",
+        },
+      };
+    if (path === "/server/manage/batchResetTraffic") {
+      for (const row of store.nodes)
+        if ((data.ids as unknown[]).includes(row.id))
+          Object.assign(row, { u: 0, d: 0 });
+      return { data: true };
+    }
     if (path === "/gift-card/statistics")
       return {
         data: {
@@ -353,6 +415,43 @@ export function createDemoTransport(): Requester {
       return {
         data: { merchant: { label: "商户号", type: "input", value: "DEMO" } },
       };
+    if (path === "/plugin/example/records/fetch") {
+      let rows = pluginRows.filter(
+        (r) => !data.search || String(r.domain).includes(String(data.search)),
+      );
+      if (data.sort_field)
+        rows = [...rows].sort(
+          (a, b) =>
+            String(a[String(data.sort_field)]).localeCompare(
+              String(b[String(data.sort_field)]),
+              undefined,
+              { numeric: true },
+            ) * (data.sort_order === "desc" ? -1 : 1),
+        );
+      const size = Number(data.pageSize) || 20,
+        page = Number(data.current) || 1;
+      return {
+        data: structuredClone(rows.slice((page - 1) * size, page * size)),
+        total: rows.length,
+      };
+    }
+    if (path === "/plugin/example/records/save") {
+      const index = pluginRows.findIndex((r) => r.id === data.id);
+      if (index >= 0) pluginRows[index] = { ...pluginRows[index], ...data };
+      else pluginRows.push({ ...data, id: nextPluginId++ });
+      return { data: true };
+    }
+    if (path === "/plugin/example/records/delete") {
+      pluginRows = pluginRows.filter((r) => r.id !== data.id);
+      return { data: true };
+    }
+    if (path === "/plugin/types")
+      return {
+        data: [
+          { value: "feature", label: "功能" },
+          { value: "payment", label: "支付方式" },
+        ],
+      };
     if (path === "/plugin/getPlugins") return { data: store.plugins };
     if (path === "/theme/getThemes")
       return { data: { themes: store.themes, active: "Xboard" } };
@@ -379,7 +478,11 @@ export function createDemoTransport(): Requester {
       if (path === spec.save || path === spec.create) {
         if (path === "/user/generate") {
           const count = Number(data.generate_count) || 1;
-          for (let i = 0; i < count; i++)
+          const generated: string[] = [];
+          for (let i = 0; i < count; i++) {
+            generated.push(
+              `${data.email_prefix}${count > 1 ? i + 1 : ""}@${data.email_suffix},${data.password}`,
+            );
             rows.unshift({
               ...data,
               id: Math.max(0, ...rows.map((r) => Number(r.id))) + 1,
@@ -389,6 +492,11 @@ export function createDemoTransport(): Requester {
               transfer_enable: 128 * GiB,
               total_used: 0,
               balance: 0,
+            });
+          }
+          if (data.download_csv)
+            return new Blob(["email,password\n" + generated.join("\n")], {
+              type: "text/csv",
             });
         } else if (path === "/gift-card/generate-codes") {
           for (let i = 0; i < Number(data.count || 1); i++)
@@ -400,6 +508,15 @@ export function createDemoTransport(): Requester {
               ...data,
             });
         } else {
+          if (spec.id === "plans" && data.force_update)
+            for (const user of store.users)
+              if (user.plan_id === data.id)
+                Object.assign(user, {
+                  group_id: data.group_id,
+                  transfer_enable: Number(data.transfer_enable) * GiB,
+                  speed_limit: data.speed_limit,
+                  device_limit: data.device_limit,
+                });
           const index = rows.findIndex((r) => r[identity] === data[identity]);
           if (index >= 0)
             rows[index] = { ...rows[index], ...structuredClone(data) };

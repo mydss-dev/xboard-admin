@@ -1467,3 +1467,29 @@
     max-width: 100%;
   }
 }
+
+.language-select {
+  max-width: 100px;
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid var(--border, #dce1e9);
+  border-radius: 8px;
+  color: inherit;
+  background: var(--card, #fff);
+  font: inherit;
+}
+[data-theme="dark"] .language-select {
+  background: #1b2230;
+}
+@media (max-width: 600px) {
+  .language-select {
+    max-width: 76px;
+    font-size: 11px;
+  }
+  .topbar-actions {
+    gap: 6px;
+  }
+  .preview-pill {
+    display: none;
+  }
+}
