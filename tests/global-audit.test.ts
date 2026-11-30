@@ -4,6 +4,9 @@ import { dynamicFields } from "../src/core/dynamic-fields.ts";
 import { booleanValue, fieldValue } from "../src/core/form-values.ts";
 import { formPayload } from "../src/core/form-values.ts";
 import { findResource } from "../src/modules/registry.ts";
+import { creationDownload } from "../src/core/creation-download.ts";
+import { createDemoTransport } from "../src/core/demo-transport.ts";
+import { record } from "../src/core/types.ts";
 
 test("gateway and plugin schemas honor explicit password fields regardless of their name", () => {
   const [field] = dynamicFields({
@@ -40,4 +43,52 @@ test("gift code edit rejects usage counts beyond the backend limit before a muta
   assert.deepEqual(formPayload([field], { max_usage: 1000 }, {}), {
     max_usage: 1000,
   });
+});
+
+test("coupon and gift creation downloads contain exactly the newly generated batch and persist once", async () => {
+  assert.equal(
+    creationDownload("coupons", { generate_count: null }),
+    undefined,
+  );
+  assert.equal(
+    creationDownload("coupons", { generate_count: 2 }),
+    "generated-coupons.csv",
+  );
+  assert.equal(
+    creationDownload("gift-codes", { download_csv: true }),
+    "generated-gift-codes.csv",
+  );
+  const api = createDemoTransport();
+  for (const [path, listPath, body, field] of [
+    [
+      "/coupon/generate",
+      "/coupon/fetch",
+      { name: "Audit batch", generate_count: 2 },
+      "generate_count",
+    ],
+    [
+      "/gift-card/generate-codes",
+      "/gift-card/codes",
+      { template_id: 1, count: 3, download_csv: true },
+      "count",
+    ],
+  ] as const) {
+    const before = record(
+      await api("POST", listPath, { current: 1, pageSize: 100, per_page: 100 }),
+    );
+    const csv = await api("POST", path, body, { blob: true });
+    assert.ok(csv instanceof Blob);
+    const lines = (await csv.text()).trim().split("\n");
+    assert.equal(lines.length, Number(body[field]) + 1);
+    const after = record(
+      await api("POST", listPath, { current: 1, pageSize: 100, per_page: 100 }),
+    );
+    assert.equal(
+      Number(after.total) - Number(before.total),
+      Number(body[field]),
+    );
+    const data = after.data as Record<string, unknown>[];
+    for (const code of lines.slice(1))
+      assert.ok(data.some((r) => r.code === code));
+  }
 });

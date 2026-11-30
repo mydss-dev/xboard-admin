@@ -1,5 +1,6 @@
 import { t as translate } from "../core/i18n.ts";
 import { ApiError } from "../core/http";
+import { creationDownload } from "../core/creation-download";
 import { UserExportDialog } from "./user-export-dialog";
 import { queryParams } from "../core/list-params";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -171,7 +172,8 @@ export function ResourcePage({
       body[identity] = editor[identity];
       if (spec.id === "users") body = userPayload(body, editor);
     }
-    const csv = creating && spec.id === "users" && body.download_csv === true;
+    const csvName = creating ? creationDownload(spec.id, body) : undefined;
+    const csv = Boolean(csvName);
     let result;
     try {
       result = await runtime.request("POST", path, body, { blob: csv });
@@ -186,7 +188,7 @@ export function ResourcePage({
       throw e;
     }
     if (csv && result instanceof Blob && !result.type.includes("json"))
-      downloadBlob(result, "generated-users.csv");
+      downloadBlob(result, csvName!);
     setEditor(null);
     setCreating(false);
     notify(

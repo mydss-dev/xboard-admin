@@ -654,7 +654,7 @@ function Workspace() {
               {runtime.session?.mode === "demo"
                 ? translate("演示模式 · 刷新后恢复初始数据")
                 : translate("已连接后台")}{" "}
-              · v1.1.1
+              · v1.1.2
             </span>
           </footer>
         </main>
@@ -849,3 +849,4 @@ class PageBoundary extends Component<
     );
   }
 }
+

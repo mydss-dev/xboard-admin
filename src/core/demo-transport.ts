@@ -296,7 +296,15 @@ export function createDemoTransport(): Requester {
   };
   return async function (method, path, body = {}, options = {}) {
     const data = record(body);
-    if (options.blob && path !== "/user/generate" && path !== "/user/dumpCSV")
+    if (
+      options.blob &&
+      ![
+        "/user/generate",
+        "/user/dumpCSV",
+        "/gift-card/generate-codes",
+        "/coupon/generate",
+      ].includes(path)
+    )
       return new Blob(
         [store["gift-codes"].map((row) => String(row.code)).join("\n")],
         { type: "text/plain" },
@@ -507,6 +515,34 @@ export function createDemoTransport(): Requester {
               status_name: "可用",
               ...data,
             });
+          store[spec.id] = rows;
+          if (data.download_csv)
+            return new Blob(
+              [
+                "code\n" +
+                  rows
+                    .slice(0, Number(data.count || 1))
+                    .map((r) => r.code)
+                    .join("\n"),
+              ],
+              { type: "text/csv" },
+            );
+        } else if (
+          path === "/coupon/generate" &&
+          !data.id &&
+          Number(data.generate_count) > 0
+        ) {
+          const generated: string[] = [];
+          for (let i = 0; i < Number(data.generate_count); i++) {
+            const id = Math.max(0, ...rows.map((r) => Number(r.id))) + 1;
+            const code = `COUPON-DEMO-${id}`;
+            rows.unshift({ ...structuredClone(data), id, code });
+            generated.push(code);
+          }
+          store[spec.id] = rows;
+          return new Blob(["code\n" + generated.join("\n")], {
+            type: "text/csv",
+          });
         } else {
           if (spec.id === "plans" && data.force_update)
             for (const user of store.users)

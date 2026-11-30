@@ -644,6 +644,12 @@ export const resources: Resource[] = [
     create: "/coupon/generate",
     drop: "/coupon/drop",
     fields: [
+      n("generate_count", "生成数量", {
+        createOnly: true,
+        min: 1,
+        max: 500,
+        hint: "留空生成单张；填写数量后批量生成并下载 CSV。",
+      }),
       f("name", "名称", "text", { required: true }),
       f("code", "优惠码"),
       select(
@@ -723,6 +729,7 @@ export const resources: Resource[] = [
       f("prefix", "兑换码前缀", "text", { initial: "GC" }),
       n("expires_hours", "有效小时数", { min: 1 }),
       n("max_usage", "最大使用次数", { min: 1, max: 1000, initial: 1 }),
+      b("download_csv", "创建后下载 CSV"),
     ],
     drop: "/gift-card/delete-code",
     fields: [

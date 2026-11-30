@@ -1501,5 +1501,7 @@
   "一次性价格（元）": ["One-time price (CNY)", "Разовая цена (CNY)"],
   "重置包价格（元）": ["Traffic reset price (CNY)", "Цена сброса трафика (CNY)"],
   "折叠侧栏": ["Collapse sidebar", "Свернуть боковую панель"],
-  "展开侧栏": ["Expand sidebar", "Развернуть боковую панель"]
+  "展开侧栏": ["Expand sidebar", "Развернуть боковую панель"],
+  "创建后下载 CSV": ["Download CSV after creation", "Скачать CSV после создания"],
+  "留空生成单张；填写数量后批量生成并下载 CSV。": ["Leave blank for one coupon; enter a count to generate a batch and download CSV.", "Оставьте пустым для одного купона; укажите количество для создания пакета и скачивания CSV."]
 }
