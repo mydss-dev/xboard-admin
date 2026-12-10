@@ -23,6 +23,7 @@ export interface CouponFilters {
   search: string
   state: 'all' | '0' | '1'
   type?: 'all' | '1' | '2'
+  sort?: 'new' | 'paid-usage'
 }
 export const couponEnabled = (r: RecordData) => r.show === true || r.show === 1 || r.show === '1'
 export function couponQuery(f: CouponFilters) {
@@ -32,12 +33,21 @@ export function couponQuery(f: CouponFilters) {
     ![10, 20, 50, 100].includes(f.pageSize) ||
     !['name', 'code'].includes(f.field) ||
     !['all', '0', '1'].includes(f.state) ||
-    (f.type != null && !['all', '1', '2'].includes(f.type))
+    (f.type != null && !['all', '1', '2'].includes(f.type)) ||
+    (f.sort != null && !['new', 'paid-usage'].includes(f.sort))
   )
     throw Error('优惠券查询参数无效')
   return {
     current: f.current,
     pageSize: f.pageSize,
+    ...(f.sort === 'paid-usage'
+      ? {
+          sort: [
+            { id: 'paid_usage_count', desc: true },
+            { id: 'id', desc: true },
+          ],
+        }
+      : {}),
     filter: [
       ...(f.search.trim() ? [{ id: f.field, value: f.search.trim() }] : []),
       ...(f.state !== 'all' ? [{ id: 'show', value: [Number(f.state)] }] : []),
@@ -57,7 +67,7 @@ export function couponRecord(v: unknown): RecordData {
   )
     throw Error('优惠券记录格式不匹配')
   return {
-    ...pick(v, ['id', ...couponKeys, 'show', 'created_at', 'updated_at']),
+    ...pick(v, ['id', ...couponKeys, 'show', 'created_at', 'updated_at', 'paid_usage_count']),
     type: Number(v.type),
     show: couponEnabled(v),
   }
@@ -68,8 +78,17 @@ async function page(api: XboardApi, query: RecordData, signal?: AbortSignal): Pr
   )
   return { ...result, data: result.data.map(couponRecord) }
 }
-export const couponList = (api: XboardApi, f: CouponFilters, signal?: AbortSignal) =>
-  page(api, couponQuery(f), signal)
+export async function couponList(api: XboardApi, f: CouponFilters, signal?: AbortSignal) {
+  const result = await page(api, couponQuery(f), signal)
+  if (
+    f.sort === 'paid-usage' &&
+    result.data.some(
+      (row) => !Number.isSafeInteger(row.paid_usage_count) || Number(row.paid_usage_count) < 0,
+    )
+  )
+    throw Error('服务器未返回有效的已支付用券次数')
+  return result
+}
 async function byCode(api: XboardApi, code: string) {
   return page(api, { current: 1, pageSize: 100, filter: [{ id: 'code', value: [code] }] })
 }

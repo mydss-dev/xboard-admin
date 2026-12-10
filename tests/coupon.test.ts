@@ -266,3 +266,42 @@ it('reports availability using both enable state and actual time/counter semanti
     '可用',
   )
 })
+
+it('asks the backend to order all filtered coupons by paid-use count before pagination', () => {
+  expect(
+    couponQuery({
+      current: 3,
+      pageSize: 20,
+      field: 'name',
+      search: '',
+      state: 'all',
+      sort: 'paid-usage',
+    }),
+  ).toMatchObject({
+    current: 3,
+    sort: [
+      { id: 'paid_usage_count', desc: true },
+      { id: 'id', desc: true },
+    ],
+  })
+})
+
+it('keeps paid-use count for unlimited coupons and refuses missing counts in sorted results', async () => {
+  const q = {
+    current: 1,
+    pageSize: 20,
+    field: 'name',
+    search: '',
+    state: 'all',
+    sort: 'paid-usage',
+  } as const
+  const f = vi
+    .fn()
+    .mockResolvedValueOnce(page([{ ...row, limit_use: null, paid_usage_count: 12 }]))
+    .mockResolvedValueOnce(page([{ ...row, limit_use: null }]))
+  expect((await couponList(api(f), q)).data[0]).toMatchObject({
+    limit_use: null,
+    paid_usage_count: 12,
+  })
+  await expect(couponList(api(f), q)).rejects.toThrow('服务器未返回有效的已支付用券次数')
+})

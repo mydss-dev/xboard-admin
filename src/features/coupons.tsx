@@ -22,7 +22,7 @@ import { useUnsaved } from '@/hooks/use-unsaved'
 import { SearchQuery } from '@/components/search-query'
 import { CouponEditor } from '@/features/coupon-editor'
 import { CouponGenerateDialog } from '@/features/coupon-generate'
-import { CouponReports } from '@/features/coupon-reports'
+import { CouponUsage } from '@/features/coupon-reports'
 import { CouponBulkDialog } from '@/features/coupon-bulk'
 import { type CouponBulkAction } from '@/domain/coupon-selection'
 import { exportSelectedCoupons } from '@/domain/coupon-export'
@@ -53,9 +53,9 @@ export function Coupons() {
     [selected, setSelected] = useState('')
   const [reportFilters, setReportFilters] = useState<CouponReportFilters | undefined>()
   const [reportKey, setReportKey] = useState(0)
-  function usage(id: string, filters?: CouponReportFilters) {
+  function usage(id: string) {
     setSelected(id)
-    setReportFilters(filters)
+    setReportFilters(undefined)
     setReportKey((k) => k + 1)
     setTab('usages')
   }
@@ -68,29 +68,16 @@ export function Coupons() {
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
           <TabsTrigger value="coupons">优惠券</TabsTrigger>
-          <TabsTrigger value="usages">用券订单</TabsTrigger>
-          <TabsTrigger value="stats">统计</TabsTrigger>
+          <TabsTrigger value="usages">用券记录</TabsTrigger>
         </TabsList>
         <TabsContent value="coupons">
           <CouponList onUsage={usage} />
         </TabsContent>
         <TabsContent value="usages">
-          <CouponReports
+          <CouponUsage
             key={`usages-${reportKey}`}
-            mode="usages"
             couponId={selected}
             initial={reportFilters}
-            onUsage={usage}
-            onApplied={applied}
-          />
-        </TabsContent>
-        <TabsContent value="stats">
-          <CouponReports
-            key={`stats-${reportKey}`}
-            mode="stats"
-            couponId={selected}
-            initial={reportFilters}
-            onUsage={usage}
             onApplied={applied}
           />
         </TabsContent>
@@ -127,7 +114,7 @@ function CouponList({ onUsage }: { onUsage: (id: string) => void }) {
   useUnsaved(false, operation.busy)
   useEffect(
     () => setSelectedIds(new Set()),
-    [filters.field, filters.search, filters.state, filters.type],
+    [filters.field, filters.search, filters.state, filters.type, filters.sort],
   )
   useEffect(() => () => exportRequest.current?.abort(), [])
   useEffect(() => {
@@ -238,7 +225,11 @@ function CouponList({ onUsage }: { onUsage: (id: string) => void }) {
             查询
           </Button>
           <ToolbarFilters
-            active={Number(filters.state !== 'all') + Number((filters.type ?? 'all') !== 'all')}
+            active={
+              Number(filters.state !== 'all') +
+              Number((filters.type ?? 'all') !== 'all') +
+              Number(filters.sort === 'paid-usage')
+            }
           >
             <NativeSelect
               label="优惠券状态"
@@ -264,7 +255,20 @@ function CouponList({ onUsage }: { onUsage: (id: string) => void }) {
                 ['2', '按比例减免'],
               ]}
             />
-            {(filters.state !== 'all' || (filters.type ?? 'all') !== 'all') && (
+            <NativeSelect
+              label="优惠券排序"
+              value={filters.sort ?? 'new'}
+              onChange={(value) =>
+                setFilters((f) => ({ ...f, current: 1, sort: value as CouponFilters['sort'] }))
+              }
+              options={[
+                ['new', '最新创建'],
+                ['paid-usage', '用券次数从多到少'],
+              ]}
+            />
+            {(filters.state !== 'all' ||
+              (filters.type ?? 'all') !== 'all' ||
+              filters.sort === 'paid-usage') && (
               <Button
                 variant="ghost"
                 type="button"
@@ -278,6 +282,7 @@ function CouponList({ onUsage }: { onUsage: (id: string) => void }) {
                     search: '',
                     state: 'all',
                     type: 'all',
+                    sort: 'new',
                   })
                   setSelectedIds(new Set())
                 }}
@@ -332,6 +337,7 @@ function CouponList({ onUsage }: { onUsage: (id: string) => void }) {
               'text',
               'number',
               'status',
+              ...(filters.sort === 'paid-usage' ? ['metric' as const] : []),
               'metric',
               'metric',
               'text',
@@ -368,6 +374,7 @@ function CouponList({ onUsage }: { onUsage: (id: string) => void }) {
                   '优惠码',
                   '减免规则',
                   '使用状态',
+                  ...(filters.sort === 'paid-usage' ? ['已支付用券次数'] : []),
                   '剩余次数',
                   '每人上限',
                   '开始时间',
@@ -419,6 +426,9 @@ function CouponList({ onUsage }: { onUsage: (id: string) => void }) {
                   <TableCell>
                     <Badge variant="outline">{couponUsageStatus(r)}</Badge>
                   </TableCell>
+                  {filters.sort === 'paid-usage' && (
+                    <TableCell>{text(r.paid_usage_count)}</TableCell>
+                  )}
                   <TableCell>{r.limit_use == null ? '不限' : text(r.limit_use)}</TableCell>
                   <TableCell>
                     {r.limit_use_with_user == null ? '不限' : text(r.limit_use_with_user)}
