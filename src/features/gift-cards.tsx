@@ -503,7 +503,7 @@ function GiftTable({
           <Table
             columns={
               kind === 'templates'
-                ? ['text', 'status', 'text', 'text', 'metric', 'metric', 'actions']
+                ? ['text', 'status', 'text', 'text', 'metric', 'actions']
                 : kind === 'codes'
                   ? [
                       'text',
@@ -523,7 +523,7 @@ function GiftTable({
             <TableHeader>
               <TableRow>
                 {(kind === 'templates'
-                  ? ['ID', '是否启用', '模板', '类型', '已兑换 / 已生成', '排序', '操作']
+                  ? ['ID', '是否启用', '模板', '类型', '已兑换 / 已生成', '操作']
                   : kind === 'codes'
                     ? [
                         'ID',
@@ -536,7 +536,7 @@ function GiftTable({
                         '到期时间',
                         '操作',
                       ]
-                    : ['ID', '兑换码', '用户邮箱', '模板', '实际奖励', '时间', '操作']
+                    : ['ID', '兑换码', '用户邮箱', '模板', '实际奖励', '兑换时间', '操作']
                 ).map((t) => (
                   <TableHead key={t}>{t}</TableHead>
                 ))}
@@ -565,8 +565,9 @@ function GiftTable({
                         <strong>{text(row.name)}</strong>
                       </TableCell>
                       <TableCell>{types[Number(row.type)] ?? '未知类型'}</TableCell>
-                      <TemplateCodeCounts id={row.id} />
-                      <TableCell>{text(row.sort)}</TableCell>
+                      <TableCell className="whitespace-nowrap">
+                        <TemplateCodeCounts id={row.id} />
+                      </TableCell>
                       <TableCell className="row-actions-cell">
                         <RowActions
                           label={'模板 ' + row.name + ' 更多操作'}
@@ -628,7 +629,9 @@ function GiftTable({
                       <TableCell>{text(row.template_name) || '—'}</TableCell>
                       <TableCell className="font-mono text-xs">{text(row.batch_id)}</TableCell>
                       <TableCell>
-                        <Badge variant="outline">{giftCodeControl(row).usage}</Badge>
+                        <Badge variant="outline" className="whitespace-nowrap">
+                          {giftCodeControl(row).usage}
+                        </Badge>
                       </TableCell>
                       <TableCell>
                         {text(row.usage_count)} / {text(row.max_usage)}
@@ -668,7 +671,7 @@ function GiftTable({
                       <TableCell className="row-actions-cell">
                         <RowActions
                           label={'兑换记录操作'}
-                          actions={[{ label: '查看奖励', run: () => setUsage(row) }]}
+                          actions={[{ label: '查看详情', run: () => setUsage(row) }]}
                         />
                       </TableCell>
                     </>
@@ -718,6 +721,26 @@ function GiftTable({
         >
           <dl className="detail-grid mb-5">
             <div>
+              <dt>兑换码</dt>
+              <dd>
+                <CodeValue value={usage.code} label={'兑换记录 #' + usage.id} />
+              </dd>
+            </div>
+            <div>
+              <dt>用户邮箱</dt>
+              <dd className="break-all">{text(usage.user_email) || '—'}</dd>
+            </div>
+            <div>
+              <dt>模板</dt>
+              <dd>{text(usage.template_name) || '—'}</dd>
+            </div>
+            {!!usage.invite_user_email && (
+              <div>
+                <dt>邀请人</dt>
+                <dd className="break-all">{text(usage.invite_user_email)}</dd>
+              </div>
+            )}
+            <div>
               <dt>实际奖励</dt>
               <dd>{giftRewardSummary(usage.rewards_given)}</dd>
             </div>
@@ -761,7 +784,7 @@ function TemplateCodeCounts({ id }: { id: unknown }) {
     queryFn: ({ signal }) => giftTemplateCodeCounts(api, id, signal),
   })
   return (
-    <TableCell className="whitespace-nowrap tabular-nums">
+    <>
       {q.error ? (
         <Button
           size="sm"
@@ -781,6 +804,6 @@ function TemplateCodeCounts({ id }: { id: unknown }) {
           {q.data.redeemed} / {q.data.generated}
         </>
       )}
-    </TableCell>
+    </>
   )
 }
